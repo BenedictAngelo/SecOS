@@ -94,6 +94,7 @@ in
     ./editors/obsidian.nix
     ./editors/zed.nix
     ./qt.nix
+    ./scripts
     ./swappy.nix
     ./tealdeer.nix
     ./terminals/tmux.nix
