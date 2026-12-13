@@ -1,4 +1,8 @@
-{ inputs, wallpaperDir, ... }:
+{ inputs, ... }:
+let
+  # A Nix path, so Nix copies the folder into the store at build time.
+  wallpapers = ../../../wallpapers;
+in
 {
   imports = [
     inputs.noctalia.homeModules.default
@@ -17,11 +21,11 @@
       };
       wallpaper = {
         enabled = true;
-        directory = "${wallpaperDir}";
-        #directory_light = "${wallpaperDir}/light";
-        #directory_dark = "${wallpaperDir}/dark";
+        directory = "${wallpapers}";
+        #directory_light = "${wallpapers}/light";
+        #directory_dark = "${wallpapers}/dark";
         default = {
-          path = "${wallpaperDir}/nix-wallpaper.png";
+          path = "${wallpapers}/nix-wallpaper.png";
         };
       };
       location = {

@@ -48,8 +48,6 @@
     let
       system = "x86_64-linux";
       projectName = "SecOS";
-      # Nix path: copied into the store when used. Relative to flake.nix.
-      wallpaperDir = ./wallpapers;
 
       mkSystem =
         {
@@ -67,7 +65,6 @@
               profile
               users
               projectName
-              wallpaperDir
               ;
             inherit lazyvim;
             username = builtins.head users;
