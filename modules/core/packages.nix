@@ -112,7 +112,6 @@ in {
       brightnessctl
       cliphist
       cmatrix
-      docker-compose
       duf
       eza
       ffmpeg

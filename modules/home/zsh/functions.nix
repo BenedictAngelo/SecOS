@@ -1,4 +1,4 @@
-{ ... }:
+{ projectName, ... }:
 
 {
   programs.zsh.initContent = ''
@@ -44,7 +44,7 @@
     # ---------------------------------------------
 
     update() {
-      pushd "$HOME/angelo-nixos" > /dev/null || return 1
+      pushd "$HOME/${projectName}" > /dev/null || return 1
 
       gitfull
 
@@ -65,7 +65,7 @@
       local HOST
       HOST=$(hostname)
 
-      pushd "$HOME/angelo-nixos" > /dev/null || return 1
+      pushd "$HOME/${projectName}" > /dev/null || return 1
 
       gitfull
 
@@ -78,6 +78,7 @@
 
       popd > /dev/null
     }
+
     # ---------------------------------------------
     # NixOS test rebuild (dry build)
     # ---------------------------------------------
@@ -86,7 +87,7 @@
       local HOST
       HOST=$(hostname)
 
-      pushd "$HOME/angelo-nixos" > /dev/null || return 1
+      pushd "$HOME/${projectName}" > /dev/null || return 1
 
       echo "🔍 Testing NixOS configuration for: $HOST"
 
@@ -107,7 +108,7 @@
       local HOST
       HOST=$(hostname)
 
-      pushd "$HOME/angelo-nixos" > /dev/null || return 1
+      pushd "$HOME/${projectName}" > /dev/null || return 1
 
       gitfull
 

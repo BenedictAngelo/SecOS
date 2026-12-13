@@ -33,6 +33,7 @@
     spice-gtk
     swtpm
     lazydocker
+    docker-compose
 
     # Network emulation
     ubridge

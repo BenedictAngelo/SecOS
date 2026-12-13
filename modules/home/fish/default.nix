@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  projectName,
   ...
 }: {
   programs.fish = {
@@ -59,9 +60,8 @@
 
         rm -f -- "$tmp"
       '';
-
       update = ''
-        pushd ~/angelo-nixos/ >/dev/null
+        pushd "$HOME/${projectName}" >/dev/null
         gitfull
         if nix flake update
           echo "✅ Update successful"
@@ -71,38 +71,61 @@
 
         popd >/dev/null
       '';
+
       home-rebuild = ''
+        set -l host (hostname)
 
-        set HOST (hostname)
-
-        pushd ~/angelo-nixos/ >/dev/null
+        pushd "$HOME/${projectName}" >/dev/null
 
         gitfull
 
-        if home-manager switch --flake .#$HOST
-            echo "✅ Home rebuild successful"
-            gitfull
+        if home-manager switch --flake ".#$host"
+          echo "✅ Home rebuild successful"
+          gitfull
         else
-            echo "❌ Home rebuild failed, not pushing"
+          echo "❌ Home rebuild failed, not pushing"
         end
 
         popd >/dev/null
       '';
+
+      test-rebuild = ''
+        set -l host (hostname)
+        set -l result 1
+
+        pushd "$HOME/${projectName}" >/dev/null
+
+        gitquick
+
+        if sudo nixos-rebuild test --flake ".#$host"
+          echo "✅ Test rebuild successful (not set as boot default)"
+          set result 0
+        else
+          echo "❌ Test rebuild failed"
+        end
+
+        popd >/dev/null
+        return $result
+      '';
+
       rebuild = ''
-        set HOST (hostname)
+        set -l host (hostname)
+        set -l result 1
 
-        pushd ~/angelo-nixos/ >/dev/null
+        pushd "$HOME/${projectName}" >/dev/null
 
-        gitfull
+        gitquick
 
-        if sudo nixos-rebuild switch --flake .#$HOST
+        if sudo nixos-rebuild switch --flake ".#$host"
           echo "✅ Rebuild successful"
           gitfull
+          set result 0
         else
           echo "❌ Rebuild failed, not pushing"
         end
 
         popd >/dev/null
+        return $result
       '';
 
       upgrade = ''
