@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   virtualisation = {
     # Enable only one container engine
     docker.enable = true;
@@ -24,7 +24,7 @@
 
   programs.virt-manager.enable = true;
 
-  networking.firewall.trustedInterfaces = ["virbr0"];
+  networking.firewall.trustedInterfaces = [ "virbr0" ];
 
   environment.systemPackages = with pkgs; [
     virt-viewer
@@ -47,23 +47,22 @@
 
     # Useful utilities
     inetutils
-    wireshark
   ];
   # Only uncomment if you want to autostart network bridge upon boot
   /*
-  systemd.services.libvirt-default-network = {
-  description = "Start libvirt default network";
+    systemd.services.libvirt-default-network = {
+    description = "Start libvirt default network";
 
-  after = [ "libvirtd.service" ];
-  wants = [ "libvirtd.service" ];
-  wantedBy = [ "multi-user.target" ];
+    after = [ "libvirtd.service" ];
+    wants = [ "libvirtd.service" ];
+    wantedBy = [ "multi-user.target" ];
 
-  serviceConfig.Type = "oneshot";
+    serviceConfig.Type = "oneshot";
 
-  script = ''
-    ${pkgs.libvirt}/bin/virsh net-autostart default || true
-    ${pkgs.libvirt}/bin/virsh net-start default || true
-  '';
-  };
+    script = ''
+      ${pkgs.libvirt}/bin/virsh net-autostart default || true
+      ${pkgs.libvirt}/bin/virsh net-start default || true
+    '';
+    };
   */
 }

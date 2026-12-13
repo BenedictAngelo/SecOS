@@ -12,6 +12,9 @@
   # SDDM background is set with stylixImage
   displayManager = "tui";
 
+  # Enable security tools
+  securityToolsEnable = false;
+
   #fish, zsh
   shellChoice = "zsh";
 
