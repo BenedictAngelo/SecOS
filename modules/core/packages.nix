@@ -1,147 +1,168 @@
+# System-wide programs and packages. Compositor and feature-specific packages
+# are driven by `barChoice` and `geminiEnable` in hosts/<host>/variables.nix.
 {
   pkgs,
+  lib,
   host,
   ...
-}: let
+}:
+let
   vars = import ../../hosts/${host}/variables.nix;
 
-  inherit
-    (vars)
-    barChoice
-    geminiEnable
-    ;
+  inherit (vars) barChoice geminiEnable;
 
-  isHyprland = barChoice == "hyprland" || barChoice == "noctalia-hyprland";
-
-  isNoctalia = barChoice == "noctalia-niri" || barChoice == "noctalia-hyprland";
-
-  isNiriWithSatellite = barChoice == "niri" || barChoice == "noctalia-niri";
-
-  shellModule =
-    if isHyprland
-    then {
-      hyprland = {
-        enable = true;
-        withUWSM = false;
-      };
-
-      hyprlock.enable = true;
-    }
-    else {
-      niri.enable = true;
-    };
-
-  noctaliaPkgs =
-    if isNoctalia
-    then
-      with pkgs; [
-        matugen
-        app2unit
-        gpu-screen-recorder
-      ]
-    else [
-    ];
-
-  hyprlandPkgs =
-    if isHyprland
-    then
-      with pkgs; [
-        uwsm
-        waybar
-        waypaper
-        nwg-displays
-        nwg-drawer
-        nwg-dock-hyprland
-        nwg-menu
-        awww
-      ]
-    else [];
-
-  optionalPkgs =
-    if geminiEnable
-    then [pkgs.amfora]
-    else [];
-in {
-  programs =
-    {
-      neovim = {
-        enable = true;
-        defaultEditor = true;
-      };
-
-      firefox.enable = false;
-
-      dconf.enable = true;
-      seahorse.enable = true;
-
-      fuse.userAllowOther = true;
-      mtr.enable = true;
-
-      gnupg.agent = {
-        enable = true;
-        enableSSHSupport = true;
-      };
-    }
-    // shellModule;
-
-  nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.permittedInsecurePackages = [
-    "openssl-1.1.1w"
+  # ---------------------------------------------------------------------------
+  # Feature flags derived from barChoice
+  # ---------------------------------------------------------------------------
+  isHyprland = lib.elem barChoice [
+    "hyprland"
+    "noctalia-hyprland"
+  ];
+  isNoctalia = lib.elem barChoice [
+    "noctalia-niri"
+    "noctalia-hyprland"
+  ];
+  isNiriWithSatellite = lib.elem barChoice [
+    "niri"
+    "noctalia-niri"
   ];
 
-  environment.systemPackages = with pkgs;
-    [
+  # ---------------------------------------------------------------------------
+  # Compositor (Hyprland, otherwise Niri)
+  # ---------------------------------------------------------------------------
+  compositorPrograms =
+    if isHyprland then
+      {
+        hyprland = {
+          enable = true;
+          withUWSM = false;
+        };
+        hyprlock.enable = true;
+      }
+    else
+      {
+        niri.enable = true;
+      };
+
+  xwaylandPkg = if isNiriWithSatellite then pkgs.xwayland-satellite else pkgs.xwayland;
+
+  # ---------------------------------------------------------------------------
+  # Optional package sets (only added when their feature is active)
+  # ---------------------------------------------------------------------------
+  noctaliaPkgs = with pkgs; [
+    app2unit
+    gpu-screen-recorder
+    matugen
+  ];
+
+  hyprlandPkgs = with pkgs; [
+    awww
+    nwg-displays
+    nwg-dock-hyprland
+    nwg-drawer
+    nwg-menu
+    uwsm
+    waybar
+    waypaper
+  ];
+
+  geminiPkgs = [ pkgs.amfora ];
+in
+{
+  programs = {
+    neovim = {
+      enable = true;
+      defaultEditor = true;
+    };
+
+    firefox.enable = false;
+
+    dconf.enable = true;
+    seahorse.enable = true;
+
+    fuse.userAllowOther = true;
+    mtr.enable = true;
+
+    gnupg.agent = {
+      enable = true;
+      enableSSHSupport = true;
+    };
+  }
+  // compositorPrograms;
+
+  nixpkgs.config = {
+    allowUnfree = true;
+    permittedInsecurePackages = [
+      "openssl-1.1.1w"
+    ];
+  };
+
+  environment.systemPackages =
+    (with pkgs; [
+      # Nix tooling
       alejandra
-      appimage-run
-      brightnessctl
-      cliphist
-      cmatrix
+      home-manager
+      nixfmt
+
+      # Secrets
+      age
+      sops
+
+      # Command-line utilities
       duf
       eza
-      ffmpeg
-      file-roller
-      gearlever
-      icu
-      gimp
-      mesa-demos
-      tuigreet
-      home-manager
-      inxi
       killall
-      libdisplay-info
-      libnotify
-      libreoffice
-      lm_sensors
       mdcat
       ncdu
-      nixfmt
-      #onlyoffice-desktopeditors
-      openssl
       pandoc
-      pavucontrol
-      pciutils
-      playerctl
       ripgrep
-      sqlite
       socat
+      sqlite
+      wget
+
+      # Archives
       unrar
       unzip
-      usbutils
+
+      # Hardware and diagnostics
+      brightnessctl
+      inxi
+      libdisplay-info
+      lm_sensors
+      mesa-demos
+      pciutils
       upower
+      usbutils
       v4l-utils
-      wget
+
+      # Desktop helpers
+      cliphist
+      libnotify
+      pavucontrol
+      playerctl
+      tuigreet
+
+      # Applications
+      file-roller
+      gearlever
+      gimp
+      libreoffice
+      #onlyoffice-desktopeditors
+
+      # Media
+      ffmpeg
+
+      # Runtimes and libraries
+      appimage-run
+      icu
+      openssl
       python3
 
-      # Pkgs for secrets
-      sops
-      age
-      (
-        if isNiriWithSatellite
-        then xwayland-satellite
-        else xwayland
-      )
-    ]
-    ++ noctaliaPkgs
-    ++ hyprlandPkgs
-    ++ optionalPkgs;
+      # Fun
+      cmatrix
+    ])
+    ++ [ xwaylandPkg ]
+    ++ lib.optionals isNoctalia noctaliaPkgs
+    ++ lib.optionals isHyprland hyprlandPkgs
+    ++ lib.optionals geminiEnable geminiPkgs;
 }

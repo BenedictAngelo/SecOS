@@ -21,6 +21,9 @@
   # Enable security tools
   securityToolsEnable = false;
 
+  # Enable gaming tools
+  gamingToolsEnable = true;
+
   #fish, zsh
   shellChoice = "zsh";
 
