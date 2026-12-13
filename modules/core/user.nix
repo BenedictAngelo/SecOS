@@ -2,6 +2,7 @@
   pkgs,
   inputs,
   username,
+  projectName,
   host,
   profile,
   lazyvim,
@@ -33,6 +34,7 @@ in
       inherit
         inputs
         username
+        projectName
         host
         profile
         pkgs

@@ -3,6 +3,9 @@
   gitUsername = "angelo";
   gitEmail = "BenedictAngelo@protonmail.com";
 
+  # Time zone
+  timeZone = "Asia/Dubai";
+
   # Set Displau Manager
   # `tui` for Text login
   # `sddm` for graphical GUI (default)
