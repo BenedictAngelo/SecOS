@@ -33,8 +33,8 @@
   };
 
   xdg.configFile."niri/others.kdl".text = ''
-    # Started by programs.noctalia.systemd.enable; uncomment if it doesn't start
-    # spawn-at-startup "noctalia"
+    // Started by programs.noctalia.systemd.enable; uncomment if it doesn't start
+    //spawn-at-startup "noctalia"
 
     binds {
         Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
