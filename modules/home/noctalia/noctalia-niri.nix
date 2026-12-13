@@ -1,20 +1,13 @@
+{ inputs, wallpaperDir, ... }:
 {
-  config,
-  inputs,
-  self,
-  pkgs,
-  ...
-}: let
-  path = "../../../wallpapers/";
-in {
   imports = [
     inputs.noctalia.homeModules.default
   ];
+
   programs.noctalia = {
     enable = true;
     systemd.enable = true;
     settings = {
-      # This may also be a string or path to a .toml file.
       launch_apps_as_systemd_services = true;
       theme = {
         mode = "auto";
@@ -24,11 +17,11 @@ in {
       };
       wallpaper = {
         enabled = true;
-        directory = path;
-        #directory_light = path_light;
-        #directory_dark = path_dark;
+        directory = "${wallpaperDir}";
+        #directory_light = "${wallpaperDir}/light";
+        #directory_dark = "${wallpaperDir}/dark";
         default = {
-          path = path + "nix-wallpaper.png";
+          path = "${wallpaperDir}/nix-wallpaper.png";
         };
       };
       location = {
@@ -38,12 +31,12 @@ in {
       };
     };
   };
-  xdg.configFile."niri/others.kdl".text = ''
 
-    spawn-at-startup "noctalia"
+  xdg.configFile."niri/others.kdl".text = ''
+    # Started by programs.noctalia.systemd.enable; uncomment if it doesn't start
+    # spawn-at-startup "noctalia"
 
     binds {
-
         Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
         Mod+N { spawn-sh "noctalia msg panel-toggle notifications"; }
         Mod+Shift+N { spawn-sh "noctalia msg settings-toggle"; }
@@ -56,12 +49,11 @@ in {
         XF86MonBrightnessUp { spawn-sh "noctalia msg brightness-up"; }
         XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-down"; }
 
-        Print                 { spawn-sh "noctalia msg screenshot-region"; }
-        Ctrl+Print           { spawn-sh "noctalia msg screenshot-fullscreen"; }
-        Shift+Print          { spawn-sh "noctalia msg screenshot-fullscreen pick"; }
-        Ctrl+Shift+Print     { spawn-sh "noctalia msg screenshot-fullscreen all"; }
+        Print { spawn-sh "noctalia msg screenshot-region"; }
+        Ctrl+Print { spawn-sh "noctalia msg screenshot-fullscreen"; }
+        Shift+Print { spawn-sh "noctalia msg screenshot-fullscreen pick"; }
+        Ctrl+Shift+Print { spawn-sh "noctalia msg screenshot-fullscreen all"; }
     }
-
 
     include "noctalia.kdl"
   '';
