@@ -48,6 +48,7 @@
     let
       system = "x86_64-linux";
       projectName = "SecOS";
+      wallpaperDir = ./wallpapers;
 
       mkSystem =
         {
@@ -65,6 +66,7 @@
               profile
               users
               projectName
+              wallpaperDir
               ;
             inherit lazyvim;
             username = builtins.head users;

@@ -3,6 +3,7 @@
   inputs,
   username,
   projectName,
+  wallpaperDir,
   host,
   profile,
   lazyvim,
@@ -35,6 +36,7 @@ in
         inputs
         username
         projectName
+        wallpaperDir
         host
         profile
         pkgs
