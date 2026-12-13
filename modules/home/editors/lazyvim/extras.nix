@@ -44,13 +44,9 @@
                     settings = {
                       ["rust-analyzer"] = {
                         cargo = { features = "all" },
-                      },
-                      procMacro = {
-                        ignored = {
-                          leptos_macro = {
-                            -- optional: --
-                            -- "component",
-                            "server",
+                        procMacro = {
+                          ignored = {
+                            leptos_macro = { "server" },
                           },
                         },
                       },

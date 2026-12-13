@@ -46,7 +46,7 @@
     update() {
       pushd "$HOME/${projectName}" > /dev/null || return 1
 
-      gitfull
+      gitquick
 
       if nix flake update; then
         echo "✅ Update successful"
@@ -67,7 +67,7 @@
 
       pushd "$HOME/${projectName}" > /dev/null || return 1
 
-      gitfull
+      gitquick
 
       if home-manager switch --flake ".#$HOST"; then
         echo "✅ Home rebuild successful"
@@ -110,7 +110,7 @@
 
       pushd "$HOME/${projectName}" > /dev/null || return 1
 
-      gitfull
+      gitquick
 
       if sudo nixos-rebuild switch --flake ".#$HOST"; then
         echo "✅ Rebuild successful"
@@ -129,6 +129,7 @@
     upgrade() {
       update
       rebuild
+      git push origin main
     }
 
     # ---------------------------------------------

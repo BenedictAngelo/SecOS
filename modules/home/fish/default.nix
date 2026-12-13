@@ -3,7 +3,8 @@
   pkgs,
   projectName,
   ...
-}: {
+}:
+{
   programs.fish = {
     enable = true;
 
@@ -62,7 +63,7 @@
       '';
       update = ''
         pushd "$HOME/${projectName}" >/dev/null
-        gitfull
+        gitquick
         if nix flake update
           echo "✅ Update successful"
         else
@@ -77,7 +78,7 @@
 
         pushd "$HOME/${projectName}" >/dev/null
 
-        gitfull
+        gitquick
 
         if home-manager switch --flake ".#$host"
           echo "✅ Home rebuild successful"
@@ -131,6 +132,7 @@
       upgrade = ''
         update
         rebuild
+        git push origin main
       '';
 
       clean = ''
