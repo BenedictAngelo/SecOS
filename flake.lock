@@ -9,11 +9,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797058504,
-        "narHash": "sha256-0fMMUK7QL+c//aJG24sE5pVNxspR8M2za+d9vwOPGkQ=",
+        "lastModified": 1797139377,
+        "narHash": "sha256-6ne0gc9QHByxr9jvI+4SuVqT5qQbCxjrCCHAHOJqCUs=",
         "owner": "kamadorueda",
         "repo": "alejandra",
-        "rev": "d31c15a32114306a17781862d54f25fe23799c0f",
+        "rev": "7568c587219010af02e9686a198ade50a604b698",
         "type": "github"
       },
       "original": {
@@ -264,11 +264,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797101473,
-        "narHash": "sha256-G4OhFkmkgRGjZyopNYyym1BM0k4NvDPvwOYZy+XacGw=",
+        "lastModified": 1797109426,
+        "narHash": "sha256-HE2D4lYF1Mwttbm++lgNJ5cq3mIwyckWUwuxDuQGMSc=",
         "owner": "pfassina",
         "repo": "lazyvim-nix",
-        "rev": "c44c50ce4ec31f475c3ec2c17044307ae91f8852",
+        "rev": "00182399b100f6b63efb7d46dae50c8cbb80deb1",
         "type": "github"
       },
       "original": {
