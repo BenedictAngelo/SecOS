@@ -88,6 +88,7 @@ let
     nasm
     upx
     metasploit
+    exploitdb
   ];
 
   forensics = with pkgs; [

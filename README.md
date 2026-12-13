@@ -22,7 +22,7 @@ Only use any security tooling on systems and networks you own or have explicit p
 
 - **Active configuration in this repository:** `nixos-btw`
 - **System architecture:** `x86_64-linux`
-- **NixOS release branch:** `nixos-26.05`
+- **NixOS release branch:** `nixos-26.11`, but made from modules that are compatible with `nixos-26.05` and `nixos-unstable`
 - **User environment:** Home Manager
 - **Desktop configuration:** selectable through host variables; the checked-in host selects Noctalia on Niri
 - **Secrets:** SOPS-Nix with Age
