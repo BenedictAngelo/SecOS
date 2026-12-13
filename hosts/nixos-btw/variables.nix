@@ -3,7 +3,7 @@
   # Hardened kernel is more secure but may have compatibility issues with some software.
   # Normal kernel is more compatible but less secure.
   # Fast kernel is optimized for performance but may have stability issues.
-  kernelType = "normal"; # "normal" | "hardened" | "fast"
+  kernelType = "fast"; # "normal" | "hardened" | "fast"
 
   # Git Configuration ( For Pulling Software Repos )
   gitUsername = "angelo";
