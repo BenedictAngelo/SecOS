@@ -17,21 +17,6 @@
 
   isNiriWithSatellite = barChoice == "niri" || barChoice == "noctalia-niri";
 
-  # Temporary niri patch
-  niriPatched = pkgs.niri.override {
-    libdisplay-info = pkgs.libdisplay-info.overrideAttrs (finalAttrs: {
-      version = "0.3.0";
-
-      src = pkgs.fetchFromGitLab {
-        domain = "gitlab.freedesktop.org";
-        owner = "emersion";
-        repo = "libdisplay-info";
-        rev = finalAttrs.version;
-        hash = "sha256-nXf2KGovNKvcchlHlzKBkAOeySMJXgxMpbi5z9gLrdc=";
-      };
-    });
-  };
-
   shellModule =
     if isHyprland
     then {
@@ -43,7 +28,6 @@
       hyprlock.enable = true;
     }
     else {
-      niri.package = niriPatched;
       niri.enable = true;
     };
 
