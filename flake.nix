@@ -30,6 +30,10 @@
       url = "github:kamadorueda/alejandra";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    tmux-which-key = {
+      url = "github:alexwforsythe/tmux-which-key";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     lazyvim.url = "github:pfassina/lazyvim-nix";
 
@@ -43,6 +47,7 @@
       nix-flatpak,
       alejandra,
       lazyvim,
+      tmux-which-key,
       ...
     }@inputs:
     let
