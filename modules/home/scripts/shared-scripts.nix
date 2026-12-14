@@ -47,6 +47,7 @@ let
         echo "Nothing new to commit"
       else
         git commit -m "nixos: $(date '+%Y-%m-%d %H:%M')"
+        echo "Default commit message used, please edit and push manually if you want something more descriptive"
       fi
     '';
 

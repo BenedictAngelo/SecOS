@@ -32,3 +32,6 @@ keys.txt
 age.key
 age-identity
 age-identity.txt
+
+# Any file that has "private" in its name
+*private*
