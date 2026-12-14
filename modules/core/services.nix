@@ -53,4 +53,11 @@
       };
     };
   };
+
+  # Fix for GVFS not working with Home Manager's private D-Bus session and for thunar
+  systemd.services."home-manager-angelo".environment = {
+    # Prevent GVFS initialization during Home Manager's private D-Bus session.
+    GIO_USE_VFS = "local";
+    GVFS_DISABLE_FUSE = "1";
+  };
 }
