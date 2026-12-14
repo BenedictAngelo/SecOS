@@ -266,11 +266,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797109426,
-        "narHash": "sha256-HE2D4lYF1Mwttbm++lgNJ5cq3mIwyckWUwuxDuQGMSc=",
+        "lastModified": 1797180415,
+        "narHash": "sha256-HDVxUOIuJp5+2aCozBNwx3oNncq8uHs7ciTaDkWx6Qw=",
         "owner": "pfassina",
         "repo": "lazyvim-nix",
-        "rev": "00182399b100f6b63efb7d46dae50c8cbb80deb1",
+        "rev": "9df979dd4b606ae823fb4eab97854b645322a21d",
         "type": "github"
       },
       "original": {
@@ -350,11 +350,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797162769,
-        "narHash": "sha256-2UOqS6Xi90HULM0mqO7uiEiST3OmWxmmZjBnyv1IyJI=",
+        "lastModified": 1797248769,
+        "narHash": "sha256-VOE7TM1LVsnM85iXPA9lpzvesOmuboHinIRg7Z5JDgM=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "79e2356cac5314af383484d2b2d8ef5801e7e366",
+        "rev": "1382918e34d21b41b32b521666b40a0d8fdd41b9",
         "type": "github"
       },
       "original": {
