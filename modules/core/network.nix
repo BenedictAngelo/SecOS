@@ -3,24 +3,33 @@
   host,
   options,
   ...
-}: let
+}:
+
+let
   inherit (import ../../hosts/${host}/variables.nix) hostId;
-in {
+in
+{
   networking = {
     hostName = "${host}";
     hostId = hostId;
+
     networkmanager.enable = true;
-    timeServers = options.networking.timeServers.default ++ ["pool.ntp.org"];
+
+    timeServers = options.networking.timeServers.default ++ [ "pool.ntp.org" ];
+
     firewall = {
       enable = true;
+
+      # Globally accessible TCP ports
       allowedTCPPorts = [
-        22
         80
         443
         59010
         59011
         8080
       ];
+
+      # Globally accessible UDP ports
       allowedUDPPorts = [
         59010
         59011
@@ -28,5 +37,7 @@ in {
     };
   };
 
-  environment.systemPackages = with pkgs; [networkmanagerapplet];
+  environment.systemPackages = with pkgs; [
+    networkmanagerapplet
+  ];
 }

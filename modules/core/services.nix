@@ -1,4 +1,6 @@
-{ profile, ... }: {
+{ profile, host, ... }:
+
+{
   # Services to start
   services = {
     upower.enable = true; # noctalia shell battery
@@ -6,15 +8,23 @@
     fstrim.enable = true; # SSD Optimizer
     gvfs.enable = true; # For Mounting USB & More
     power-profiles-daemon.enable = true;
+
     openssh = {
-      enable = true; # Enable SSH
+      enable = true;
+
+      # Firewall rules are managed by their respective modules
+      openFirewall = false;
+
       settings = {
-        PermitRootLogin = "no"; # Prevent root from SSH login
-        PasswordAuthentication = true; # Users can SSH using kb and password
-        KbdInteractiveAuthentication = true;
+        PermitRootLogin = "no";
+
+        # Require SSH key authentication
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+        PubkeyAuthentication = true;
       };
-      ports = [ 22 ];
     };
+
     blueman.enable = true; # Bluetooth Support
     tumbler.enable = true; # Image/video preview
     gnome.gnome-keyring.enable = true;
@@ -23,12 +33,15 @@
       enable = if profile == "vm" then false else true;
       autodetect = true;
     };
+
     pipewire = {
       enable = true;
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      # jack.enable = true;   # removed: deprecated from 26.05, sets a global LD_LIBRARY_PATH
+
+      # jack.enable = true; # Deprecated in 26.05
+
       extraConfig.pipewire."92-low-latency" = {
         "context.properties" = {
           "default.clock.rate" = 48000;
@@ -37,6 +50,7 @@
           "default.clock.max-quantum" = 256;
         };
       };
+
       extraConfig.pipewire-pulse."92-low-latency" = {
         context.modules = [
           {
@@ -54,9 +68,9 @@
     };
   };
 
-  # Fix for GVFS not working with Home Manager's private D-Bus session and for thunar
-  systemd.services."home-manager-angelo".environment = {
-    # Prevent GVFS initialization during Home Manager's private D-Bus session.
+  # Fix for GVFS not working with Home Manager's private D-Bus session
+  # and for Thunar
+  systemd.services."home-manager-${host}".environment = {
     GIO_USE_VFS = "local";
     GVFS_DISABLE_FUSE = "1";
   };

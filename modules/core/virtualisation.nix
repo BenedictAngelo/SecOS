@@ -1,4 +1,6 @@
-{ pkgs, ... }: {
+{ pkgs, ... }:
+
+{
   virtualisation = {
     # Enable only one container engine
     docker.enable = true;
@@ -6,8 +8,9 @@
 
     libvirtd = {
       enable = true;
-      #onBoot = "start";
-      #onShutdown = "shutdown";
+      # onBoot = "start";
+      # onShutdown = "shutdown";
+
       qemu = {
         package = pkgs.qemu_kvm;
         runAsRoot = false;
@@ -19,12 +22,25 @@
       enable = false;
       enableExtensionPack = true;
     };
+
     spiceUSBRedirection.enable = true;
   };
 
   programs.virt-manager.enable = true;
 
-  networking.firewall.trustedInterfaces = [ "virbr0" ];
+  # VM-specific firewall access
+  networking.firewall = {
+    # Allow SSH only through the libvirt bridge
+    interfaces.virbr0.allowedTCPPorts = [ 22 ];
+  };
+
+  # SSH listens only on the libvirt bridge address
+  services.openssh.listenAddresses = [
+    {
+      addr = "192.168.122.1";
+      port = 22;
+    }
+  ];
 
   environment.systemPackages = with pkgs; [
     virt-viewer
@@ -46,21 +62,4 @@
     # Useful utilities
     inetutils
   ];
-  # Only uncomment if you want to autostart network bridge upon boot
-  /*
-    systemd.services.libvirt-default-network = {
-    description = "Start libvirt default network";
-
-    after = [ "libvirtd.service" ];
-    wants = [ "libvirtd.service" ];
-    wantedBy = [ "multi-user.target" ];
-
-    serviceConfig.Type = "oneshot";
-
-    script = ''
-      ${pkgs.libvirt}/bin/virsh net-autostart default || true
-      ${pkgs.libvirt}/bin/virsh net-start default || true
-    '';
-    };
-  */
 }
