@@ -34,13 +34,6 @@
     interfaces.virbr0.allowedTCPPorts = [ 22 ];
   };
 
-  # SSH listens only on the libvirt bridge address
-  services.openssh.listenAddresses = [
-    {
-      addr = "192.168.122.1";
-      port = 22;
-    }
-  ];
 
   environment.systemPackages = with pkgs; [
     virt-viewer
