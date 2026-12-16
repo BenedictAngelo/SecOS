@@ -28,13 +28,6 @@
 
   programs.virt-manager.enable = true;
 
-  # VM-specific firewall access
-  networking.firewall = {
-    # Allow SSH only through the libvirt bridge
-    interfaces.virbr0.allowedTCPPorts = [ 22 ];
-  };
-
-
   environment.systemPackages = with pkgs; [
     virt-viewer
     virtiofsd

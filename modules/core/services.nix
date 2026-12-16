@@ -1,36 +1,19 @@
-{ profile, host, ... }:
+{ profile, ... }:
 
 {
-  # Services to start
   services = {
-    upower.enable = true; # noctalia shell battery
-    libinput.enable = true; # Input Handling
-    fstrim.enable = true; # SSD Optimizer
-    gvfs.enable = true; # For Mounting USB & More
+    upower.enable = true;
+    libinput.enable = true;
+    fstrim.enable = true;
+    gvfs.enable = true;
     power-profiles-daemon.enable = true;
 
-    openssh = {
-      enable = true;
-
-      # Firewall rules are managed by their respective modules
-      openFirewall = false;
-
-      settings = {
-        PermitRootLogin = "no";
-
-        # Require SSH key authentication
-        PasswordAuthentication = false;
-        KbdInteractiveAuthentication = false;
-        PubkeyAuthentication = true;
-      };
-    };
-
-    blueman.enable = true; # Bluetooth Support
-    tumbler.enable = true; # Image/video preview
+    blueman.enable = true;
+    tumbler.enable = true;
     gnome.gnome-keyring.enable = true;
 
     smartd = {
-      enable = if profile == "vm" then false else true;
+      enable = profile != "vm";
       autodetect = true;
     };
 
@@ -39,8 +22,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-
-      # jack.enable = true; # Deprecated in 26.05
 
       extraConfig.pipewire."92-low-latency" = {
         "context.properties" = {
@@ -66,12 +47,5 @@
         ];
       };
     };
-  };
-
-  # Fix for GVFS not working with Home Manager's private D-Bus session
-  # and for Thunar
-  systemd.services."home-manager-${host}".environment = {
-    GIO_USE_VFS = "local";
-    GVFS_DISABLE_FUSE = "1";
   };
 }
