@@ -21,7 +21,7 @@
   };
   # Aliases to make `ls`, `ll`, `la` use eza
   home.shellAliases = {
-    ls = "eza -laah";
+    ls = "eza";
     lt = "eza --tree --level=2";
     ll = "eza  -lh --no-user --long";
     tree = "eza --tree ";
