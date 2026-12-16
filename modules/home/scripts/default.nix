@@ -3,5 +3,5 @@
 {
   imports = [
     ./shared-scripts.nix
-  ]
+  ];
 }
