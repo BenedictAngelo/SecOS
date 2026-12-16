@@ -67,19 +67,6 @@ let
       fi
     '';
 
-    # Home Manager rebuild
-    home-rebuild = inProject ''
-      gitquick
-
-      if home-manager switch --flake ".#$HOST"; then
-        echo "✅ Home rebuild successful"
-        gitfull
-      else
-        echo "❌ Home rebuild failed, not pushing"
-        exit 1
-      fi
-    '';
-
     # NixOS test rebuild (activates, but is not the boot default)
     test-rebuild = inProject ''
       gitquick
