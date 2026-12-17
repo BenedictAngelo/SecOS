@@ -12,7 +12,7 @@
       logo = {
         source = "nixos";
         type = "builtin";
-        height = 16;
+        height = 15;
         padding = {
           top = 0;
           left = 1;
