@@ -47,7 +47,10 @@ in
     settings = {
       main = {
         term = "foot";
-        font = "JetBrainsMono Nerd Font Mono:size=13";
+
+        # Primary font + emoji fallback.
+        font = "JetBrainsMono Nerd Font Mono:size=12, Noto Color Emoji:size=12";
+
         dpi-aware = "no";
         initial-window-size-chars = "110x32";
         resize-keep-grid = "yes";
@@ -56,7 +59,6 @@ in
         bold-text-in-bright = "no";
         selection-target = "clipboard";
 
-        # Always load the selected theme first.
         include = activeTheme;
       };
 
@@ -124,5 +126,6 @@ in
 
   home.packages = with pkgs; [
     chafa
+    noto-fonts-color-emoji
   ];
 }
