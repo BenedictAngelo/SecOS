@@ -125,5 +125,6 @@ in
 
   home.packages = with pkgs; [
     chafa
+    noto-fonts-color-emoji
   ];
 }
