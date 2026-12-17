@@ -48,7 +48,7 @@ in
       main = {
         term = "foot";
 
-        font = "JetBrainsMono Nerd Font Mono:size=13";
+        font = "JetBrainsMono Nerd Font Mono:size=13, Noto Color Emoji:size=13";
 
         dpi-aware = "no";
         initial-window-size-chars = "110x32";
