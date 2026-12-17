@@ -2,7 +2,8 @@
   config,
   pkgs,
   ...
-}: {
+}:
+{
   programs.fastfetch = {
     enable = true;
 
@@ -65,6 +66,7 @@
           type = "terminalfont";
           key = "   ";
           keyColor = "34";
+          format = "{combined}";
         }
         {
           type = "wm";
