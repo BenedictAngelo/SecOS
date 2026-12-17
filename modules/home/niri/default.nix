@@ -3,17 +3,18 @@
   inputs,
   host,
   ...
-}: let
+}:
+let
   vars = import ../../../hosts/${host}/variables.nix;
-  inherit
-    (vars)
+  inherit (vars)
     shellChoice
     barChoice
     browser
     terminalChoice
     niriMonitorSettings
     ;
-in {
+in
+{
   xdg.configFile."niri/config.kdl".text = ''
 
     input {
@@ -84,19 +85,25 @@ in {
     screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
     window-rule {
-        geometry-corner-radius 6
-        clip-to-geometry true
-    }
+        match is-focused=true
+        opacity 0.92
 
-
-    window-rule {
-        match is-active=false
-        opacity 0.75
         background-effect {
             blur true
             xray true
         }
     }
+
+    window-rule {
+        match is-focused=false
+        opacity 0.78
+
+        background-effect {
+            blur true
+            xray true
+        }
+    }
+
     blur {
 
         passes 4
