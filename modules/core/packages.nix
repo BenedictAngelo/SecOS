@@ -97,6 +97,11 @@ in
     ];
   };
 
+  documentation = {
+    dev.enable = true;
+    man.cache.enable = true;
+  };
+
   environment.systemPackages =
     (with pkgs; [
       # Nix tooling
@@ -119,6 +124,8 @@ in
       socat
       sqlite
       wget
+      man-pages
+      man-pages-posix
 
       # Archives
       unrar

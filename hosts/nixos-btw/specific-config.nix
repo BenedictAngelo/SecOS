@@ -17,9 +17,4 @@
     };
   };
 
-  # GVFS workaround for this host's Home Manager setup
-  systemd.services."home-manager-${host}".environment = {
-    GIO_USE_VFS = "local";
-    GVFS_DISABLE_FUSE = "1";
-  };
 }
