@@ -54,7 +54,7 @@ in
         initial-window-size-chars = "110x32";
         resize-keep-grid = "yes";
         resize-delay-ms = 100;
-        pad = "8x8";
+        pad = "0x0";
         bold-text-in-bright = "no";
         selection-target = "clipboard";
 
