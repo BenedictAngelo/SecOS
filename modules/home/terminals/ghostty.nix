@@ -50,8 +50,8 @@ in
     enableBashIntegration = true;
     clearDefaultKeybinds = true;
     settings = {
-      #custom-shader = shaderFile;
-      #custom-shader-animation = "always";
+      custom-shader = shaderFile;
+      custom-shader-animation = "always";
       term = "xterm-256color";
       confirm-close-surface = "false";
       font-family = "JetBrainsMono Nerd Font Mono";

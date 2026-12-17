@@ -1,4 +1,5 @@
 { host, ... }:
+
 let
   vars = import ../../hosts/${host}/variables.nix;
 
@@ -14,19 +15,30 @@ let
   # -----------------------------
   # Shell module
   # -----------------------------
-  shellModule = if shellChoice == "zsh" then ./zsh else ./fish;
+  shellModule =
+    if shellChoice == "zsh" then ./zsh
+    else ./fish;
 
   # -----------------------------
   # Terminal module
   # -----------------------------
+  terminalChoices = {
+    kitty = ./terminals/kitty.nix;
+    ghostty = ./terminals/ghostty.nix;
+    wezterm = ./terminals/wezterm.nix;
+    alacritty = ./terminals/alacritty.nix;
+    foot = ./terminals/foot.nix;
+  };
+
+  selectedTerminal =
+    if terminalChoice == null then "ghostty"
+    else terminalChoice;
+
   terminalModule =
-    {
-      kitty = ./terminals/kitty.nix;
-      ghostty = ./terminals/ghostty.nix;
-      wezterm = ./terminals/wezterm.nix;
-      alacritty = ./terminals/alacritty.nix;
-    }
-    .${if terminalChoice == null then "ghostty" else terminalChoice};
+    if builtins.hasAttr selectedTerminal terminalChoices then
+      terminalChoices.${selectedTerminal}
+    else
+      throw "Unsupported terminalChoice: ${selectedTerminal}";
 
   # -----------------------------
   # Desktop / WM stack
@@ -49,7 +61,6 @@ let
         ./wlogout
         ./swaync.nix
       ]
-    # niri + noctalia fallback
     else
       [
         ./niri
@@ -62,14 +73,7 @@ let
   optionalModules =
     (if helixEnable then [ ./editors/evil-helix.nix ] else [ ])
     ++ (if vscodeEnable then [ ./editors/vscode.nix ] else [ ])
-    ++ (
-      if geminiEnable then
-        [
-          ./amfora.nix
-        ]
-      else
-        [ ]
-    );
+    ++ (if geminiEnable then [ ./amfora.nix ] else [ ]);
 in
 {
   imports = [

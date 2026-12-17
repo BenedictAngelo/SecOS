@@ -34,8 +34,8 @@
 
   vscodeEnable = false;
 
-  # kitty, ghostty, wezterm, alacritty
-  terminalChoice = "ghostty";
+  # kitty, ghostty, wezterm, alacritty, foot
+  terminalChoice = "foot";
 
   # AI
   geminiEnable = false;
@@ -98,9 +98,6 @@
     "application/zip" = [ "org.gnome.FileRoller.desktop" ]; # or xarchiver.desktop, peazip.desktop
   };
 
-  # Available Options:
-  # Kitty, ghostty, wezterm, aalacrity
-  terminal = "ghostty"; # Set Default System Terminal
 
   keyboardLayout = "us";
   keyboardVariant = "";

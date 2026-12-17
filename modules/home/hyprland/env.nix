@@ -1,10 +1,12 @@
-{host, ...}: let
+{ host, ... }:
+let
   vars = import ../../../hosts/${host}/variables.nix;
-  inherit
-    (vars)
-    terminal
+  inherit (vars)
+    terminalChoice
     ;
-in {
+  terminal = if terminalChoice == null then "ghostty" else terminalChoice;
+in
+{
   wayland.windowManager.hyprland = {
     settings = {
       env = [
@@ -30,7 +32,7 @@ in {
         "GDK_SCALE,1"
         "QT_SCALE_FACTOR,1"
         "EDITOR,nvim"
-        # Set terminal and xdg_terminal_emulator to kitty
+        # Set terminal and xdg_terminal_emulator to the selected terminal for consistency across apps
         # To provent yazi from starting xterm when run from rofi menu
         # You can set to your preferred terminal if you you like
         # ToDo: Pull default terminal from config

@@ -4,8 +4,11 @@
     (vars)
     barChoice
     browser
-    terminal
+    terminalChoice
     ;
+  terminal =
+    if terminalChoice == null then "ghostty"
+    else terminalChoice;
   # Noctalia-specific bindings (only included when barChoice == "noctalia")
   noctaliaBind =
     if barChoice == "noctalia"
