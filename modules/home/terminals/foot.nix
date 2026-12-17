@@ -48,8 +48,7 @@ in
       main = {
         term = "foot";
 
-        # Primary font + emoji fallback.
-        font = "JetBrainsMono Nerd Font Mono:size=12, Noto Color Emoji:size=12";
+        font = "JetBrainsMono Nerd Font Mono:size=13";
 
         dpi-aware = "no";
         initial-window-size-chars = "110x32";
@@ -126,6 +125,5 @@ in
 
   home.packages = with pkgs; [
     chafa
-    noto-fonts-color-emoji
   ];
 }
