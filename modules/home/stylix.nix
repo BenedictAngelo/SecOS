@@ -7,7 +7,6 @@ _: {
     hyprland.enable = false;
     hyprlock.enable = false;
     noctalia.enable = false;
-    niri.enable = false;
     qt = {
       enable = true;
       platform = "qtct";
