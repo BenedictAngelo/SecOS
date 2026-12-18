@@ -1,4 +1,4 @@
-60 {
+{
   # Set Kernel Type
   # Hardened kernel is more secure but may have compatibility issues with some software.
   # Normal kernel is more compatible but less secure.
