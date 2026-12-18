@@ -47,6 +47,11 @@
         name = "JetBrainsMono Nerd Font Mono";
       };
 
+      emoji = {
+        package = pkgs.noto-fonts-color-emoji;
+        name = "Noto Color Emoji";
+      };
+
       sansSerif = {
         package = pkgs.montserrat;
         name = "Montserrat";
