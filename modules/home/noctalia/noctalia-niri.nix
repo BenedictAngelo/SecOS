@@ -1,7 +1,6 @@
 {
   inputs,
   wallpaperDir,
-  lib,
   ...
 }:
 {
@@ -17,7 +16,7 @@
       launch_apps_as_systemd_services = true;
 
       theme = {
-        mode = lib.mkForce "auto";
+        mode = "auto";
         source = "wallpaper";
         wallpaper_scheme = "m3-tonal-spot";
       };
