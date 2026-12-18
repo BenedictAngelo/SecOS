@@ -2,7 +2,8 @@
   pkgs,
   host,
   ...
-}: {
+}:
+{
   stylix = {
     enable = true;
 
@@ -43,7 +44,7 @@
     fonts = {
       monospace = {
         package = pkgs.nerd-fonts.jetbrains-mono;
-        name = "JetBrains Mono";
+        name = "JetBrainsMono Nerd Font Mono";
       };
 
       sansSerif = {
@@ -58,7 +59,7 @@
 
       sizes = {
         applications = 12;
-        terminal = 15;
+        terminal = 13;
         desktop = 11;
         popups = 12;
       };

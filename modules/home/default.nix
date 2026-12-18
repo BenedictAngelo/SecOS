@@ -15,9 +15,7 @@ let
   # -----------------------------
   # Shell module
   # -----------------------------
-  shellModule =
-    if shellChoice == "zsh" then ./zsh
-    else ./fish;
+  shellModule = if shellChoice == "zsh" then ./zsh else ./fish;
 
   # -----------------------------
   # Terminal module
@@ -30,9 +28,7 @@ let
     foot = ./terminals/foot.nix;
   };
 
-  selectedTerminal =
-    if terminalChoice == null then "ghostty"
-    else terminalChoice;
+  selectedTerminal = if terminalChoice == null then "ghostty" else terminalChoice;
 
   terminalModule =
     if builtins.hasAttr selectedTerminal terminalChoices then
@@ -48,7 +44,6 @@ let
       [
         ./hyprland
         ./noctalia/noctalia-hyprland.nix
-        ./stylix.nix
         ./rofi
         ./wlogout
         ./swaync.nix
@@ -98,6 +93,7 @@ in
     ./editors/obsidian.nix
     ./editors/zed.nix
     ./qt.nix
+    ./stylix.nix
     ./scripts
     ./swappy.nix
     ./tealdeer.nix
