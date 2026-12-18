@@ -98,6 +98,12 @@
           profile = "nvidia-laptop";
           users = [ "angelo" ];
         };
+        # VM user
+        sec-vm = mkSystem {
+          host = "sec-vm";
+          profile = "vm";
+          users = [ "larp" ];
+        };
       };
 
       formatter.${system} = inputs.alejandra.packages.${system}.default;
