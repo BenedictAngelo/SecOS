@@ -110,11 +110,12 @@ in
       */
 
       # Font
-      buffer_font_family = "JetBrainsMono Nerd Font Mono";
-      buffer_font_size = 16;
+      # Stylix declared
+      # buffer_font_family = "JetBrainsMono Nerd Font Mono";
+      # buffer_font_size = 16;
 
-      ui_font_family = "JetBrainsMono Nerd Font Mono";
-      ui_font_size = 16;
+      # ui_font_family = "JetBrainsMono Nerd Font Mono";
+      # ui_font_size = 16;
 
       # Editor behavior
       relative_line_numbers = "disabled";
