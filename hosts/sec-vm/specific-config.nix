@@ -11,7 +11,7 @@
       PermitRootLogin = "no";
 
       # Require SSH key authentication
-      PasswordAuthentication = false;
+      PasswordAuthentication = true;
       KbdInteractiveAuthentication = false;
       PubkeyAuthentication = true;
     };
@@ -28,4 +28,7 @@
       turbo = "auto";
     };
   };
+
+  # Enable the spice-vdagentd service for better integration with virtual machines
+  services.spice-vdagentd.enable = true;
 }
