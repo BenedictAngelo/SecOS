@@ -1,5 +1,5 @@
 _: {
-  import = [
+  imports = [
     ./cli/bat.nix
     ./cli/btop.nix
     ./cli/cava.nix

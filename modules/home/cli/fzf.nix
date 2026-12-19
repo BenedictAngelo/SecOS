@@ -1,16 +1,18 @@
 {
   config,
   lib,
-  host,
   unstable,
+  variablePath,
   ...
-}: let
+}:
+let
   accent = "#" + config.lib.stylix.colors.base0D;
   foreground = "#" + config.lib.stylix.colors.base05;
   muted = "#" + config.lib.stylix.colors.base03;
 
-  barChoice = (import ../../../hosts/${host}/variables.nix).barChoice;
-in {
+  barChoice = (import variablePath).barChoice;
+in
+{
   programs.fzf = lib.mkMerge [
     {
       enable = true;
