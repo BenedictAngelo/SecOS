@@ -33,7 +33,7 @@
   terminalChoice = "foot";
 
   # AI
-  geminiEnable = false;
+  aiEnable = true;
 
   # Note: This is evil-helix with VIM keybindings by default
   helixEnable = false;
@@ -52,7 +52,7 @@
   niriMonitorSettings = [
     {
       output = {
-        _args = ["eDP-1"];
+        _args = [ "eDP-1" ];
         mode = "1920x1080@144.003";
         scale = 1.0;
         transform = "normal";
@@ -89,18 +89,18 @@
     #   # Files
     #   "inode/directory" = ["thunar.desktop"];      # file manager
     #   "text/plain"      = ["nvim.desktop"];        # or code.desktop
-    "image/*" = ["gimp.desktop"];
-    "image/png" = ["gimp.desktop"];
-    "image/jpeg" = ["gimp.desktop"];
-    "image/jpg" = ["gimp.desktop"];
-    "image/webp" = ["gimp.desktop"];
-    "image/gif" = ["gimp.desktop"];
-    "image/bmp" = ["gimp.desktop"];
-    "image/tiff" = ["gimp.desktop"];
+    "image/*" = [ "gimp.desktop" ];
+    "image/png" = [ "gimp.desktop" ];
+    "image/jpeg" = [ "gimp.desktop" ];
+    "image/jpg" = [ "gimp.desktop" ];
+    "image/webp" = [ "gimp.desktop" ];
+    "image/gif" = [ "gimp.desktop" ];
+    "image/bmp" = [ "gimp.desktop" ];
+    "image/tiff" = [ "gimp.desktop" ];
 
-    "video/*" = ["mpv.desktop"];
-    "text/plain" = ["nvim.desktop"]; # or code.desktop, org.gnome.TextEditor.desktop
-    "application/zip" = ["org.gnome.FileRoller.desktop"]; # or xarchiver.desktop, peazip.desktop
+    "video/*" = [ "mpv.desktop" ];
+    "text/plain" = [ "nvim.desktop" ]; # or code.desktop, org.gnome.TextEditor.desktop
+    "application/zip" = [ "org.gnome.FileRoller.desktop" ]; # or xarchiver.desktop, peazip.desktop
   };
 
   keyboardLayout = "us";

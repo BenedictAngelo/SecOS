@@ -6,8 +6,8 @@
   kernelType = "hardened"; # "normal" | "hardened" | "fast"
 
   # Git Configuration ( For Pulling Software Repos )
-  gitUsername = "angelo";
-  gitEmail = "BenedictAngelo@protonmail.com";
+  gitUsername = "";
+  gitEmail = "";
 
   # Time zone
   timeZone = "Asia/Dubai";
@@ -32,7 +32,7 @@
   terminalChoice = "kitty";
 
   # AI
-  geminiEnable = false;
+  aiEnable = false;
 
   # Note: This is evil-helix with VIM keybindings by default
   helixEnable = false;
@@ -47,7 +47,7 @@
   ];
 
   # Niri Settings
-  niriMonitorSettings = [];
+  niriMonitorSettings = [ ];
 
   clock24h = false;
 
@@ -74,18 +74,18 @@
     #   # Files
     #   "inode/directory" = ["thunar.desktop"];      # file manager
     #   "text/plain"      = ["nvim.desktop"];        # or code.desktop
-    "image/*" = ["gimp.desktop"];
-    "image/png" = ["gimp.desktop"];
-    "image/jpeg" = ["gimp.desktop"];
-    "image/jpg" = ["gimp.desktop"];
-    "image/webp" = ["gimp.desktop"];
-    "image/gif" = ["gimp.desktop"];
-    "image/bmp" = ["gimp.desktop"];
-    "image/tiff" = ["gimp.desktop"];
+    "image/*" = [ "gimp.desktop" ];
+    "image/png" = [ "gimp.desktop" ];
+    "image/jpeg" = [ "gimp.desktop" ];
+    "image/jpg" = [ "gimp.desktop" ];
+    "image/webp" = [ "gimp.desktop" ];
+    "image/gif" = [ "gimp.desktop" ];
+    "image/bmp" = [ "gimp.desktop" ];
+    "image/tiff" = [ "gimp.desktop" ];
 
-    "video/*" = ["mpv.desktop"];
-    "text/plain" = ["nvim.desktop"]; # or code.desktop, org.gnome.TextEditor.desktop
-    "application/zip" = ["org.gnome.FileRoller.desktop"]; # or xarchiver.desktop, peazip.desktop
+    "video/*" = [ "mpv.desktop" ];
+    "text/plain" = [ "nvim.desktop" ]; # or code.desktop, org.gnome.TextEditor.desktop
+    "application/zip" = [ "org.gnome.FileRoller.desktop" ]; # or xarchiver.desktop, peazip.desktop
   };
 
   keyboardLayout = "us";
