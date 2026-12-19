@@ -1,7 +1,7 @@
-{
+{ host, ... }: {
   sops.age.keyFile = "/var/lib/sops-nix/keys.txt";
 
-  sops.defaultSopsFile = ../../secrets/secrets.yaml;
+  sops.defaultSopsFile = ../../secrets/${host}.yaml;
 
-  sops.secrets.hello = {};
+  sops.secrets.hello = { };
 }
