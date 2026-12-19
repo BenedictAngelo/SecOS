@@ -18,6 +18,21 @@
         mode = "auto";
         source = "wallpaper";
         wallpaper_scheme = "m3-tonal-spot";
+
+        templates = {
+          enable_builtin_templates = true;
+
+          builtin_ids = [
+            "gtk3"
+            "gtk4"
+            "qt"
+            "alacritty"
+            "foot"
+            "ghostty"
+            "kitty"
+            "wezterm"
+          ];
+        };
       };
 
       wallpaper = {
