@@ -225,11 +225,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797631148,
-        "narHash": "sha256-cZPEolQTyWfSDkPBiGabnE3dWw7KsWiCX39c8V3HKvk=",
+        "lastModified": 1797701630,
+        "narHash": "sha256-kuwBOdkWELoRhbhs41Pw4Rwy7OUvXG5v76uwptVsBGY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "5d530c2d34fbaeb586fa426147423f66966a2048",
+        "rev": "54d21e24b77099960385206d949b43dd464d192d",
         "type": "github"
       },
       "original": {
@@ -350,11 +350,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797695961,
-        "narHash": "sha256-CN5Fu9KamJ8iSttNg1gcIv+YqnR3JZ1TfEe+zhufRdM=",
+        "lastModified": 1797701378,
+        "narHash": "sha256-uRSiE9Wiq96ihHJLEFt1CU5c9S8p/WbVr0NeP2k/U6g=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "b680c086b5cdfe72a1c1acacabb3b846ee7593d6",
+        "rev": "98966b3fbdb0e6938da824a3e90a8423441900a7",
         "type": "github"
       },
       "original": {
@@ -388,6 +388,22 @@
         "type": "github"
       }
     },
+    "paprika-vdagent": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794220534,
+        "narHash": "sha256-F45QqR3rr4nnpLBBaIPobp55OfH6Djn0unuV3sbswiQ=",
+        "owner": "thelicato",
+        "repo": "paprika-vdagent",
+        "rev": "9d9f8f27d74e24c89d29ea558922c477bd852278",
+        "type": "github"
+      },
+      "original": {
+        "owner": "thelicato",
+        "repo": "paprika-vdagent",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "alejandra": "alejandra",
@@ -397,6 +413,7 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
+        "paprika-vdagent": "paprika-vdagent",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
         "tmux-which-key": "tmux-which-key",
