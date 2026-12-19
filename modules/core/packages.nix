@@ -3,12 +3,13 @@
 {
   pkgs,
   lib,
-  host,
+  variablePath,
   ...
-}: let
-  vars = import ../../hosts/${host}/variables.nix;
+}:
+let
+  vars = import variablePath;
 
-  inherit (vars) barChoice geminiEnable;
+  inherit (vars) barChoice;
 
   # ---------------------------------------------------------------------------
   # Feature flags derived from barChoice
@@ -30,22 +31,20 @@
   # Compositor (Hyprland, otherwise Niri)
   # ---------------------------------------------------------------------------
   compositorPrograms =
-    if isHyprland
-    then {
-      hyprland = {
-        enable = true;
-        withUWSM = false;
+    if isHyprland then
+      {
+        hyprland = {
+          enable = true;
+          withUWSM = false;
+        };
+        hyprlock.enable = true;
+      }
+    else
+      {
+        niri.enable = true;
       };
-      hyprlock.enable = true;
-    }
-    else {
-      niri.enable = true;
-    };
 
-  xwaylandPkg =
-    if isNiriWithSatellite
-    then pkgs.xwayland-satellite
-    else pkgs.xwayland;
+  xwaylandPkg = if isNiriWithSatellite then pkgs.xwayland-satellite else pkgs.xwayland;
 
   # ---------------------------------------------------------------------------
   # Optional package sets (only added when their feature is active)
@@ -67,29 +66,28 @@
     waypaper
   ];
 
-  geminiPkgs = [pkgs.amfora];
-in {
-  programs =
-    {
-      neovim = {
-        enable = true;
-        defaultEditor = true;
-      };
+in
+{
+  programs = {
+    neovim = {
+      enable = true;
+      defaultEditor = true;
+    };
 
-      firefox.enable = false;
+    firefox.enable = false;
 
-      dconf.enable = true;
-      seahorse.enable = true;
+    dconf.enable = true;
+    seahorse.enable = true;
 
-      fuse.userAllowOther = true;
-      mtr.enable = true;
+    fuse.userAllowOther = true;
+    mtr.enable = true;
 
-      gnupg.agent = {
-        enable = true;
-        enableSSHSupport = true;
-      };
-    }
-    // compositorPrograms;
+    gnupg.agent = {
+      enable = true;
+      enableSSHSupport = true;
+    };
+  }
+  // compositorPrograms;
 
   nixpkgs.config = {
     allowUnfree = true;
@@ -169,8 +167,7 @@ in {
       # Fun
       cmatrix
     ])
-    ++ [xwaylandPkg]
+    ++ [ xwaylandPkg ]
     ++ lib.optionals isNoctalia noctaliaPkgs
-    ++ lib.optionals isHyprland hyprlandPkgs
-    ++ lib.optionals geminiEnable geminiPkgs;
+    ++ lib.optionals isHyprland hyprlandPkgs;
 }
