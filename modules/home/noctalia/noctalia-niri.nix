@@ -1,4 +1,4 @@
-{ ... }: {
+{config, ...}: {
   imports = [
     ./common.nix
   ];
@@ -29,5 +29,4 @@
       include optional=true "${config.xdg.configHome}/niri/noctalia.kdl"
     '';
   };
-
 }
