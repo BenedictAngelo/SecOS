@@ -37,7 +37,7 @@
   helixEnable = false;
 
   # SOPS and secret
-  secretsEnable = true;
+  secretsEnable = false;
 
   # Hyprland Settings
   hyprlandMonitorSettings = [
