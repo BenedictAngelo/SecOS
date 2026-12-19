@@ -3,10 +3,11 @@
   pkgs,
   lib,
   wallpaperDir,
+  variablePath,
   ...
 }:
 let
-  vars = import ../../../hosts/${host}/variables.nix;
+  vars = import variablePath;
 
   hyprlandMonitorSettings =
     vars.hyprlandMonitorSettings or [

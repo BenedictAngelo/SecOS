@@ -1,6 +1,6 @@
-{ host, ... }:
+{ host, variablePath, ... }:
 let
-  vars = import ../../hosts/${host}/variables.nix;
+  vars = import variablePath;
 
   inherit (vars)
     shellChoice

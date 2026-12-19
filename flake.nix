@@ -41,67 +41,75 @@
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = {
-    nixpkgs,
-    nix-flatpak,
-    alejandra,
-    lazyvim,
-    tmux-which-key,
-    ...
-  } @ inputs: let
-    system = "x86_64-linux";
-    projectName = "SecOS";
-    wallpaperDir = ./wallpapers;
+  outputs =
+    {
+      nixpkgs,
+      nix-flatpak,
+      alejandra,
+      lazyvim,
+      tmux-which-key,
+      ...
+    }@inputs:
+    let
+      system = "x86_64-linux";
+      projectName = "SecOS";
+      wallpaperDir = ./wallpapers;
 
-    mkSystem = {
-      host,
-      profile,
-      users,
-    }:
-      nixpkgs.lib.nixosSystem {
-        inherit system;
+      mkSystem =
+        {
+          host,
+          profile,
+          users,
+        }:
+        let
+          variablePath = ./hosts/${host}/variables.nix;
+        in
+        nixpkgs.lib.nixosSystem {
+          inherit system;
 
-        specialArgs = {
-          inherit
-            inputs
-            host
-            profile
-            users
-            projectName
-            wallpaperDir
-            ;
-          inherit lazyvim;
-          username = builtins.head users;
+          specialArgs = {
+            inherit
+              inputs
+              host
+              profile
+              users
+              projectName
+              wallpaperDir
+              variablePath
+              ;
+            inherit lazyvim;
+            username = builtins.head users;
 
-          unstable = import inputs.nixpkgs-unstable {
-            inherit system;
-            config.allowUnfree = true;
+            unstable = import inputs.nixpkgs-unstable {
+              inherit system;
+              config.allowUnfree = true;
+            };
           };
+
+          modules = [
+            ./modules/core/overlays.nix
+            ./profiles/${profile}
+            nix-flatpak.nixosModules.nix-flatpak
+            inputs.sops-nix.nixosModules.sops
+          ];
         };
+    in
+    {
+      nixosConfigurations = {
+        # The only fully defined host in this repository snapshot.
+        nixos-btw = mkSystem {
+          host = "nixos-btw";
+          profile = "nvidia-laptop";
+          users = [ "angelo" ];
+        };
+        # VM user
+        sec-vm = mkSystem {
+          host = "sec-vm";
+          profile = "vm";
+          users = [ "larp" ];
+        };
+      };
 
-        modules = [
-          ./modules/core/overlays.nix
-          ./profiles/${profile}
-          nix-flatpak.nixosModules.nix-flatpak
-          inputs.sops-nix.nixosModules.sops
-        ];
-      };
-  in {
-    nixosConfigurations = {
-      # The only fully defined host in this repository snapshot.
-      nixos-btw = mkSystem {
-        host = "nixos-btw";
-        profile = "nvidia-laptop";
-        users = ["angelo"];
-      };
-      # VM user
-      sec-vm = mkSystem {
-        host = "sec-vm";
-        profile = "vm";
-        users = ["larp"];
-      };
+      formatter.${system} = inputs.alejandra.packages.${system}.default;
     };
-
-    formatter.${system} = inputs.alejandra.packages.${system}.default;
-  };
 }

@@ -4,25 +4,24 @@
   username,
   projectName,
   wallpaperDir,
+  variablePath,
   host,
   profile,
   lazyvim,
   unstable,
   ...
-}: let
+}:
+let
   vars = import ../../hosts/${host}/variables.nix;
 
-  inherit
-    (vars)
+  inherit (vars)
     gitUsername
     shellChoice
     ;
 
-  shellActive =
-    if shellChoice == "zsh"
-    then pkgs.zsh
-    else pkgs.fish;
-in {
+  shellActive = if shellChoice == "zsh" then pkgs.zsh else pkgs.fish;
+in
+{
   imports = [
     inputs.home-manager.nixosModules.home-manager
   ];
@@ -39,6 +38,7 @@ in {
         username
         projectName
         wallpaperDir
+        variablePath
         host
         profile
         pkgs
@@ -85,5 +85,5 @@ in {
     ignoreShellProgramCheck = true;
   };
 
-  nix.settings.allowed-users = [username];
+  nix.settings.allowed-users = [ username ];
 }
