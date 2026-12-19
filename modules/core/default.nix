@@ -18,6 +18,7 @@ in {
       ./packages.nix
       ./printing.nix
       ./locks.nix
+      ./ly.nix
       ./services.nix
       ./secrets.nix
       ./syncthing.nix
