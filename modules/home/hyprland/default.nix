@@ -5,8 +5,7 @@
   wallpaperDir,
   variablePath,
   ...
-}:
-let
+}: let
   vars = import variablePath;
 
   hyprlandMonitorSettings =
@@ -32,32 +31,43 @@ let
     "altgr-intl"
   ];
 
-  normalizeUSVariant = v: if v == "us-intl" then "intl" else v;
+  normalizeUSVariant = v:
+    if v == "us-intl"
+    then "intl"
+    else v;
 
-  layoutFromLayout = if builtins.elem keyboardLayout usVariants then "us" else keyboardLayout;
+  layoutFromLayout =
+    if builtins.elem keyboardLayout usVariants
+    then "us"
+    else keyboardLayout;
 
   variantFromLayout =
-    if builtins.elem keyboardLayout usVariants then normalizeUSVariant keyboardLayout else "";
+    if builtins.elem keyboardLayout usVariants
+    then normalizeUSVariant keyboardLayout
+    else "";
 
-  layoutFromVariant = if builtins.elem keyboardVariant usVariants then "us" else layoutFromLayout;
+  layoutFromVariant =
+    if builtins.elem keyboardVariant usVariants
+    then "us"
+    else layoutFromLayout;
 
   variantFinal =
-    if builtins.elem keyboardVariant usVariants then
-      normalizeUSVariant keyboardVariant
-    else if variantFromLayout != "" then
-      variantFromLayout
-    else
-      keyboardVariant;
+    if builtins.elem keyboardVariant usVariants
+    then normalizeUSVariant keyboardVariant
+    else if variantFromLayout != ""
+    then variantFromLayout
+    else keyboardVariant;
 
   hyprKbLayout = layoutFromVariant;
   hyprKbVariant = variantFinal;
 
   # Convert monitor attribute sets into hl.monitor(...) calls.
-  monitorRules = map (monitor: {
-    _args = [ monitor ];
-  }) hyprlandMonitorSettings;
-in
-{
+  monitorRules =
+    map (monitor: {
+      _args = [monitor];
+    })
+    hyprlandMonitorSettings;
+in {
   home.packages = with pkgs; [
     grim
     slurp
@@ -90,7 +100,7 @@ in
     systemd = {
       enable = true;
       enableXdgAutostart = true;
-      variables = [ "--all" ];
+      variables = ["--all"];
     };
 
     xwayland.enable = true;
@@ -101,29 +111,30 @@ in
 
       # General Hyprland configuration becomes hl.config({...}).
       config = {
-        input = {
-          kb_layout = hyprKbLayout;
+        input =
+          {
+            kb_layout = hyprKbLayout;
 
-          kb_options = [
-            "grp:alt_caps_toggle"
-            "caps:super"
-          ];
+            kb_options = [
+              "grp:alt_caps_toggle"
+              "caps:super"
+            ];
 
-          numlock_by_default = true;
-          repeat_delay = 300;
-          follow_mouse = 1;
-          float_switch_override_focus = 0;
-          sensitivity = 0;
+            numlock_by_default = true;
+            repeat_delay = 300;
+            follow_mouse = 1;
+            float_switch_override_focus = 0;
+            sensitivity = 0;
 
-          touchpad = {
-            natural_scroll = true;
-            disable_while_typing = true;
-            scroll_factor = 0.8;
+            touchpad = {
+              natural_scroll = true;
+              disable_while_typing = true;
+              scroll_factor = 0.8;
+            };
+          }
+          // lib.optionalAttrs (hyprKbVariant != "") {
+            kb_variant = hyprKbVariant;
           };
-        }
-        // lib.optionalAttrs (hyprKbVariant != "") {
-          kb_variant = hyprKbVariant;
-        };
 
         gestures = {
           gesture = [
@@ -144,7 +155,7 @@ in
           follow_focus = true;
         };
 
-        monocle = { };
+        monocle = {};
 
         general = {
           layout = "dwindle";
@@ -243,5 +254,155 @@ in
         };
       };
     };
+    # Keybinds are defined in a separate Lua file for better organization.
+    extraLuaFiles.keybinds.content = let
+      whatbrowser =
+        if vars.browser == null
+        then "zen-browser"
+        else vars.browser;
+
+      terminalCommand = command:
+        lib.escapeShellArgs [
+          vars.terminalChoice
+          "-e"
+          vars.shellChoice
+          "-c"
+          command
+        ];
+
+      luaString = builtins.toJSON;
+    in ''
+      -- ==========================================
+      -- Applications
+      -- ==========================================
+
+      hl.bind("SUPER + RETURN",
+        hl.dsp.exec_cmd(${luaString vars.terminalChoice}))
+
+      hl.bind("SUPER + B",
+        hl.dsp.exec_cmd(${luaString (lib.escapeShellArgs [whatbrowser])}))
+
+      hl.bind("SUPER + E",
+        hl.dsp.exec_cmd(${luaString (terminalCommand "yazi")}))
+
+      hl.bind("SUPER + C",
+        hl.dsp.exec_cmd(${luaString (terminalCommand "nvim")}))
+
+      hl.bind("SUPER + SHIFT + C",
+        hl.dsp.exec_cmd("zeditor"))
+
+      hl.bind("SUPER + SHIFT + E",
+        hl.dsp.exec_cmd("thunar"))
+
+
+      -- ==========================================
+      -- Focus
+      -- ==========================================
+
+      hl.bind("SUPER + H",
+        hl.dsp.focus({ direction = "left" }))
+
+      hl.bind("SUPER + L",
+        hl.dsp.focus({ direction = "right" }))
+
+      hl.bind("SUPER + J",
+        hl.dsp.focus({ direction = "down" }))
+
+      hl.bind("SUPER + K",
+        hl.dsp.focus({ direction = "up" }))
+
+      hl.bind("SUPER + LEFT",
+        hl.dsp.focus({ direction = "left" }))
+
+      hl.bind("SUPER + RIGHT",
+        hl.dsp.focus({ direction = "right" }))
+
+      hl.bind("SUPER + DOWN",
+        hl.dsp.focus({ direction = "down" }))
+
+      hl.bind("SUPER + UP",
+        hl.dsp.focus({ direction = "up" }))
+
+
+      -- ==========================================
+      -- Move windows
+      -- ==========================================
+
+      hl.bind("SUPER + SHIFT + H",
+        hl.dsp.window.move({ direction = "left" }))
+
+      hl.bind("SUPER + SHIFT + L",
+        hl.dsp.window.move({ direction = "right" }))
+
+      hl.bind("SUPER + SHIFT + J",
+        hl.dsp.window.move({ direction = "down" }))
+
+      hl.bind("SUPER + SHIFT + K",
+        hl.dsp.window.move({ direction = "up" }))
+
+
+      -- ==========================================
+      -- Window management
+      -- ==========================================
+
+      hl.bind("SUPER + Q",
+        hl.dsp.window.close())
+
+      hl.bind("SUPER + SHIFT + T",
+        hl.dsp.window.float({ action = "toggle" }))
+
+
+      -- ==========================================
+      -- Workspaces
+      -- ==========================================
+
+      for i = 1, 9 do
+        hl.bind("SUPER + " .. i,
+          hl.dsp.focus({ workspace = i }))
+
+        if i <= 5 then
+          hl.bind("SUPER + SHIFT + " .. i,
+            hl.dsp.window.move({ workspace = i }))
+        end
+      end
+
+
+      -- ==========================================
+      -- Layout controls
+      -- ==========================================
+
+      -- Toggle grouped/tabbed windows
+      hl.bind("SUPER + W",
+        hl.dsp.group.toggle())
+
+      -- Maximize window while preserving the panel/work area
+      hl.bind("SUPER + F",
+        hl.dsp.window.fullscreen({
+          mode = "maximized",
+          action = "toggle"
+        }))
+
+      -- Adjust active window size
+      hl.bind("SUPER + MINUS",
+        hl.dsp.window.resize({
+          x = -100,
+          y = 0,
+          relative = true
+        }))
+
+      hl.bind("SUPER + EQUAL",
+        hl.dsp.window.resize({
+          x = 100,
+          y = 0,
+          relative = true
+        }))
+
+      -- Actual fullscreen
+      hl.bind("SUPER + SHIFT + F",
+        hl.dsp.window.fullscreen({
+          mode = "fullscreen",
+          action = "toggle"
+        }))
+    '';
   };
 }

@@ -1,12 +1,13 @@
 {
   inputs,
   host,
+  variablePath,
   ...
-}:
-let
-  vars = import ../../../hosts/${host}/variables.nix;
+}: let
+  vars = import variablePath;
 
-  inherit (vars)
+  inherit
+    (vars)
     shellChoice
     browser
     terminalChoice
@@ -14,10 +15,11 @@ let
     keyboardVariant
     niriMonitorSettings
     ;
-  browser = if browser == null then "zen-browser" else browser;
-
-in
-{
+  whatBrowser =
+    if browser == null
+    then "zen-browser"
+    else browser;
+in {
   wayland.windowManager.niri = {
     enable = true;
 
@@ -27,14 +29,14 @@ in
         keyboard = {
           xkb.layout = keyboardLayout;
           xkb.variant = keyboardVariant;
-          numlock = { };
+          numlock = {};
           repeat-delay = 300;
           repeat-rate = 35;
         };
 
         touchpad = {
-          tap = { };
-          natural-scroll = { };
+          tap = {};
+          natural-scroll = {};
         };
 
         mouse = {
@@ -43,7 +45,7 @@ in
         };
       };
 
-      prefer-no-csd = { };
+      prefer-no-csd = {};
 
       # Layout
       layout = {
@@ -51,9 +53,9 @@ in
         center-focused-column = "never";
 
         preset-column-widths._children = [
-          { proportion = 0.33; }
-          { proportion = 0.5; }
-          { proportion = 0.66; }
+          {proportion = 0.33;}
+          {proportion = 0.5;}
+          {proportion = 0.66;}
         ];
 
         default-column-width.proportion = 0.5;
@@ -64,7 +66,7 @@ in
           inactive-color = "#505050";
         };
 
-        border.off = { };
+        border.off = {};
 
         shadow = {
           softness = 25;
@@ -81,49 +83,51 @@ in
       animations.slowdown = 1.0;
 
       # General
-      hotkey-overlay.skip-at-startup = { };
+      hotkey-overlay.skip-at-startup = {};
 
       screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
 
-      _children = niriMonitorSettings ++ [
-        # Window rules
-        {
-          window-rule = {
-            geometry-corner-radius = 6;
-            clip-to-geometry = true;
-          };
-        }
-
-        {
-          window-rule = {
-            match._props.is-focused = true;
-            opacity = 0.92;
-            background-effect = {
-              blur = true;
-              xray = true;
+      _children =
+        niriMonitorSettings
+        ++ [
+          # Window rules
+          {
+            window-rule = {
+              geometry-corner-radius = 6;
+              clip-to-geometry = true;
             };
-          };
-        }
+          }
 
-        {
-          window-rule = {
-            match._props.is-focused = false;
-            opacity = 0.78;
-            background-effect = {
-              blur = true;
-              xray = true;
+          {
+            window-rule = {
+              match._props.is-focused = true;
+              opacity = 0.92;
+              background-effect = {
+                blur = true;
+                xray = true;
+              };
             };
-          };
-        }
+          }
 
-        # Niri backdrop
-        {
-          layer-rule = {
-            match._props.namespace = "^noctalia-backdrop";
-            place-within-backdrop = true;
-          };
-        }
-      ];
+          {
+            window-rule = {
+              match._props.is-focused = false;
+              opacity = 0.78;
+              background-effect = {
+                blur = true;
+                xray = true;
+              };
+            };
+          }
+
+          # Niri backdrop
+          {
+            layer-rule = {
+              match._props.namespace = "^noctalia-backdrop";
+              place-within-backdrop = true;
+            };
+          }
+        ];
 
       # Blur
       blur = {
@@ -134,7 +138,7 @@ in
       };
 
       # Debug
-      debug.honor-xdg-activation-with-invalid-serial = { };
+      debug.honor-xdg-activation-with-invalid-serial = {};
 
       # Noctalia backdrop
       layer-rule = {
@@ -145,8 +149,8 @@ in
       # Keybindings
       binds = {
         # Applications
-        "Mod+Return".spawn = [ terminalChoice ];
-        "Mod+B".spawn = [ browser ];
+        "Mod+Return".spawn = [terminalChoice];
+        "Mod+B".spawn = [browser];
 
         "Mod+E".spawn = [
           terminalChoice
@@ -164,29 +168,29 @@ in
           "nvim"
         ];
 
-        "Mod+Shift+C".spawn = [ "zeditor" ];
-        "Mod+Shift+E".spawn = [ "thunar" ];
+        "Mod+Shift+C".spawn = ["zeditor"];
+        "Mod+Shift+E".spawn = ["thunar"];
 
         # Focus
-        "Mod+H".focus-column-left = { };
-        "Mod+L".focus-column-right = { };
-        "Mod+J".focus-window-down = { };
-        "Mod+K".focus-window-up = { };
+        "Mod+H".focus-column-left = {};
+        "Mod+L".focus-column-right = {};
+        "Mod+J".focus-window-down = {};
+        "Mod+K".focus-window-up = {};
 
-        "Mod+Left".focus-column-left = { };
-        "Mod+Right".focus-column-right = { };
-        "Mod+Down".focus-window-down = { };
-        "Mod+Up".focus-window-up = { };
+        "Mod+Left".focus-column-left = {};
+        "Mod+Right".focus-column-right = {};
+        "Mod+Down".focus-window-down = {};
+        "Mod+Up".focus-window-up = {};
 
         # Move windows
-        "Mod+Shift+H".move-column-left = { };
-        "Mod+Shift+L".move-column-right = { };
-        "Mod+Shift+J".move-window-down = { };
-        "Mod+Shift+K".move-window-up = { };
+        "Mod+Shift+H".move-column-left = {};
+        "Mod+Shift+L".move-column-right = {};
+        "Mod+Shift+J".move-window-down = {};
+        "Mod+Shift+K".move-window-up = {};
 
         # Window management
-        "Mod+Q".close-window = { };
-        "Mod+Shift+T".toggle-window-floating = { };
+        "Mod+Q".close-window = {};
+        "Mod+Shift+T".toggle-window-floating = {};
 
         # Workspaces
         "Mod+1".focus-workspace = 1;
@@ -206,18 +210,18 @@ in
         "Mod+Shift+5".move-column-to-workspace = 5;
 
         # Layout controls
-        "Mod+W".toggle-column-tabbed-display = { };
-        "Mod+Tab".toggle-overview = { };
+        "Mod+W".toggle-column-tabbed-display = {};
+        "Mod+Tab".toggle-overview = {};
 
-        "Mod+F".maximize-column = { };
-        "Mod+M".maximize-window-to-edges = { };
+        "Mod+F".maximize-column = {};
+        "Mod+M".maximize-window-to-edges = {};
 
-        "Mod+R".switch-preset-column-width = { };
+        "Mod+R".switch-preset-column-width = {};
 
         "Mod+Minus".set-column-width = "-10%";
         "Mod+Equal".set-column-width = "+10%";
 
-        "Mod+Shift+F".fullscreen-window = { };
+        "Mod+Shift+F".fullscreen-window = {};
       };
     };
   };

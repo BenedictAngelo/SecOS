@@ -1,8 +1,10 @@
-{ host, variablePath, ... }:
-let
-  inherit (import variablePath) intelID nvidiaID;
-in
 {
+  host,
+  variablePath,
+  ...
+}: let
+  inherit (import variablePath) intelID nvidiaID;
+in {
   imports = [
     ../../hosts/${host}
     ../../modules/drivers
