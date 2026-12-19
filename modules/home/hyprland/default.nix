@@ -4,7 +4,8 @@
   lib,
   wallpaperDir,
   ...
-}: let
+}:
+let
   vars = import ../../../hosts/${host}/variables.nix;
 
   hyprlandMonitorSettings =
@@ -30,43 +31,32 @@
     "altgr-intl"
   ];
 
-  normalizeUSVariant = v:
-    if v == "us-intl"
-    then "intl"
-    else v;
+  normalizeUSVariant = v: if v == "us-intl" then "intl" else v;
 
-  layoutFromLayout =
-    if builtins.elem keyboardLayout usVariants
-    then "us"
-    else keyboardLayout;
+  layoutFromLayout = if builtins.elem keyboardLayout usVariants then "us" else keyboardLayout;
 
   variantFromLayout =
-    if builtins.elem keyboardLayout usVariants
-    then normalizeUSVariant keyboardLayout
-    else "";
+    if builtins.elem keyboardLayout usVariants then normalizeUSVariant keyboardLayout else "";
 
-  layoutFromVariant =
-    if builtins.elem keyboardVariant usVariants
-    then "us"
-    else layoutFromLayout;
+  layoutFromVariant = if builtins.elem keyboardVariant usVariants then "us" else layoutFromLayout;
 
   variantFinal =
-    if builtins.elem keyboardVariant usVariants
-    then normalizeUSVariant keyboardVariant
-    else if variantFromLayout != ""
-    then variantFromLayout
-    else keyboardVariant;
+    if builtins.elem keyboardVariant usVariants then
+      normalizeUSVariant keyboardVariant
+    else if variantFromLayout != "" then
+      variantFromLayout
+    else
+      keyboardVariant;
 
   hyprKbLayout = layoutFromVariant;
   hyprKbVariant = variantFinal;
 
   # Convert monitor attribute sets into hl.monitor(...) calls.
-  monitorRules =
-    map (monitor: {
-      _args = [monitor];
-    })
-    hyprlandMonitorSettings;
-in {
+  monitorRules = map (monitor: {
+    _args = [ monitor ];
+  }) hyprlandMonitorSettings;
+in
+{
   home.packages = with pkgs; [
     grim
     slurp
@@ -77,7 +67,6 @@ in {
     hyprshot
     hyprshutdown
     hyprpicker
-    hyprland-qtutils
   ];
 
   systemd.user.targets.hyprland-session.Unit.Wants = [
@@ -100,7 +89,7 @@ in {
     systemd = {
       enable = true;
       enableXdgAutostart = true;
-      variables = ["--all"];
+      variables = [ "--all" ];
     };
 
     xwayland.enable = true;
@@ -111,30 +100,29 @@ in {
 
       # General Hyprland configuration becomes hl.config({...}).
       config = {
-        input =
-          {
-            kb_layout = hyprKbLayout;
+        input = {
+          kb_layout = hyprKbLayout;
 
-            kb_options = [
-              "grp:alt_caps_toggle"
-              "caps:super"
-            ];
+          kb_options = [
+            "grp:alt_caps_toggle"
+            "caps:super"
+          ];
 
-            numlock_by_default = true;
-            repeat_delay = 300;
-            follow_mouse = 1;
-            float_switch_override_focus = 0;
-            sensitivity = 0;
+          numlock_by_default = true;
+          repeat_delay = 300;
+          follow_mouse = 1;
+          float_switch_override_focus = 0;
+          sensitivity = 0;
 
-            touchpad = {
-              natural_scroll = true;
-              disable_while_typing = true;
-              scroll_factor = 0.8;
-            };
-          }
-          // lib.optionalAttrs (hyprKbVariant != "") {
-            kb_variant = hyprKbVariant;
+          touchpad = {
+            natural_scroll = true;
+            disable_while_typing = true;
+            scroll_factor = 0.8;
           };
+        }
+        // lib.optionalAttrs (hyprKbVariant != "") {
+          kb_variant = hyprKbVariant;
+        };
 
         gestures = {
           gesture = [
@@ -155,7 +143,7 @@ in {
           follow_focus = true;
         };
 
-        monocle = {};
+        monocle = { };
 
         general = {
           layout = "dwindle";
