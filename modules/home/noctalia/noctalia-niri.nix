@@ -1,4 +1,5 @@
-{config, ...}: {
+{ config, ... }:
+{
   imports = [
     ./common.nix
   ];
@@ -24,9 +25,10 @@
     "Ctrl+Print".spawn-sh = "noctalia msg screenshot-fullscreen";
     "Shift+Print".spawn-sh = "noctalia msg screenshot-fullscreen pick";
     "Ctrl+Shift+Print".spawn-sh = "noctalia msg screenshot-fullscreen all";
-    # Optional Noctalia-generated Niri configuration.
-    wayland.windowManager.niri.extraConfig = ''
-      include optional=true "${config.xdg.configHome}/niri/noctalia.kdl"
-    '';
   };
+
+  # Optional Noctalia-generated Niri configuration.
+  wayland.windowManager.niri.extraConfig = ''
+    include optional=true "${config.xdg.configHome}/niri/noctalia.kdl"
+  '';
 }
