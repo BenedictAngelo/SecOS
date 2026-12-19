@@ -4,12 +4,10 @@
   config,
   ...
 }: let
-  footHome = "${config.xdg.configHome}/foot";
-  noctaliaTheme = "${footHome}/themes/noctalia";
-  activeTheme = "${footHome}/theme.conf";
+  themeFile = "${config.xdg.configHome}/foot/themes/noctalia";
 
-  catppuccinTheme = pkgs.writeText "foot-catppuccin-mocha.conf" ''
-    [colors-dark]
+  fallbackTheme = pkgs.writeText "foot-noctalia-fallback" ''
+    [colors]
     background=1e1e2e
     foreground=cdd6f4
 
@@ -33,8 +31,7 @@
 
     selection-background=45475a
     selection-foreground=cdd6f4
-    cursor=1e1e2e cdd6f4
-    alpha=1.0
+    cursor=1e1e2e f5e0dc
   '';
 in {
   programs.foot = {
@@ -43,19 +40,14 @@ in {
 
     settings = {
       main = {
-        term = "foot";
-
-        # font = "JetBrainsMono Nerd Font Mono:size=13, Noto Color Emoji:size=13";
-
+        term = "xterm-256color";
+        font = "JetBrainsMono Nerd Font Mono:size=13, Noto Color Emoji:size=13";
         dpi-aware = "no";
         initial-window-size-chars = "110x32";
         resize-keep-grid = "yes";
-        resize-delay-ms = 100;
-        pad = "0x0";
-        bold-text-in-bright = "no";
+        pad = "6x6";
         selection-target = "clipboard";
-
-        include = activeTheme;
+        include = themeFile;
       };
 
       cursor = {
@@ -70,7 +62,7 @@ in {
       };
 
       scrollback = {
-        lines = 100000;
+        lines = 10000;
         multiplier = 3;
       };
 
@@ -83,40 +75,28 @@ in {
         scrollback-up-page = "Alt+Shift+k";
         scrollback-down-page = "Alt+Shift+j";
 
-        font-increase = "Control+plus Control+equal Control+KP_Add";
-        font-decrease = "Control+minus Control+KP_Subtract";
-        font-reset = "Control+0 Control+KP_0";
-
         search-start = "Control+Shift+f";
         spawn-terminal = "Control+Shift+n";
         show-urls-launch = "Control+Shift+o";
 
+        font-increase = "Control+plus Control+equal";
+        font-decrease = "Control+minus";
+        font-reset = "Control+0";
+
         fullscreen = "Control+Shift+Return";
-        minimize = "Control+Shift+m";
         quit = "Control+Shift+q";
       };
 
-      tweak = {
-        sixel = "yes";
-      };
+      tweak.sixel = "yes";
     };
   };
 
-  home.activation.footThemeSelector = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    run ${pkgs.coreutils}/bin/mkdir -p "${footHome}"
-
-    if [ -f "${noctaliaTheme}" ]; then
-      run ${pkgs.coreutils}/bin/ln -sfn \
-        "${noctaliaTheme}" \
-        "${activeTheme}"
-
-      echo "Foot: Using Noctalia theme"
-    else
-      run ${pkgs.coreutils}/bin/ln -sfn \
-        "${catppuccinTheme}" \
-        "${activeTheme}"
-
-      echo "Foot: Using Catppuccin Mocha fallback"
+  home.activation.footThemeFallback = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    if [ ! -e "${themeFile}" ]; then
+      run ${pkgs.coreutils}/bin/install \
+        -D -m 0644 \
+        "${fallbackTheme}" \
+        "${themeFile}"
     fi
   '';
 
