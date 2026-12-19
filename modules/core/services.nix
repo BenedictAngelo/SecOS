@@ -1,4 +1,23 @@
-{profile, ...}: {
+{
+  config,
+  lib,
+  profile,
+  ...
+}:
+
+let
+  mkHmActivationEnv =
+    name: _:
+    lib.nameValuePair "home-manager-${name}" {
+      environment = {
+        GIO_USE_VFS = "local";
+        GVFS_DISABLE_FUSE = "1";
+      };
+    };
+in
+{
+  systemd.services = lib.mapAttrs' mkHmActivationEnv config.home-manager.users;
+
   services = {
     upower.enable = true;
     libinput.enable = true;
