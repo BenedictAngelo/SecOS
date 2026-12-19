@@ -31,8 +31,8 @@ in
     ./cachix.nix
     inputs.stylix.nixosModules.stylix
   ]
-  ++ (if vars.virtualisationEnable or false then [ ./virtualisation.nix ] else [ ])
-  ++ (if vars.secretsEnable or false then [ ./secrets.nix ] else [ ])
+  ++ (if vars.isVirtualMachine then [ ./virtual-machine.nix ] else [ ./virtual-host.nix ])
+  ++ (if vars.secretsEnable then [ ./secrets.nix ] else [ ])
   ++ (if vars.flatpakEnable then [ ./flatpak.nix ] else [ ])
   ++ (if vars.gamingToolsEnable then [ ./gaming.nix ] else [ ]);
 }

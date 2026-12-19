@@ -39,8 +39,8 @@
   # SOPS and secret
   secretsEnable = false;
 
-  # Virtualization setup
-  virtualisationEnable = false;
+  # True if its a virtual machine, false if its a physical machine
+  isVirtualMachine = true;
 
   # Ports allowed
   networkingAllowedTCPPorts = [
