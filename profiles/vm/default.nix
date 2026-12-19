@@ -24,6 +24,10 @@ in
   drivers.nvidia-prime.enable = false;
   drivers.intel.enable = false;
 
+  vm.guest-services = {
+    enable = true;
+    spice.enable = false;
+  };
   # Paprika replaces the stock SPICE clipboard agent.
   services.spice-vdagentd.enable = false;
 
