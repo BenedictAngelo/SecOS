@@ -1,6 +1,7 @@
 {
   inputs,
   wallpaperDir,
+  lib,
   ...
 }:
 {
