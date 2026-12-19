@@ -17,10 +17,10 @@
   drivers.intel.enable = false;
 
   # Enable SPICE Guest Services
-  # services.spice-vdagentd.enable = false;
+  services.spice-vdagentd.enable = false;
 
-  # General Virtualization Settings
-  vm.guest-services.enable = true;
+  # General Virtualization Settings but cant be enable along with paprika
+  #vm.guest-services.enable = true;
 
   # Allow the logged-in user to access the SPICE virtio channel.
   services.udev.extraRules = ''
