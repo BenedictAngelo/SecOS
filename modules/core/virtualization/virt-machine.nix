@@ -15,6 +15,10 @@ rustPlatform.buildRustPackage {
 
   cargoLock.lockFile = src + "/Cargo.lock";
 
+  # Upstream doctor tests rely on systemctl behavior
+  # that is not reliable in the Nix build sandbox.
+  doCheck = false;
+
   meta = {
     description = "Standalone Wayland SPICE clipboard bridge";
     homepage = "https://github.com/thelicato/paprika-vdagent";
