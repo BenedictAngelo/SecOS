@@ -41,7 +41,7 @@
 
   # Virtual hosting setup
   # NOT RECOMMENDED IF PROFILE IS 'vm'
-  virtualEnable = true;
+  virtualEnable = false;
 
   # Ports allowed
   networkingAllowedTCPPorts = [

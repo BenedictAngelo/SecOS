@@ -40,10 +40,6 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    paprika-vdagent = {
-      url = "github:thelicato/paprika-vdagent";
-      flake = false;
-    };
   };
 
   outputs =
