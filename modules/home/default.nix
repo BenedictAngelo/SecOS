@@ -1,8 +1,4 @@
-{
-  host,
-  variablePath,
-  ...
-}: let
+{variablePath, ...}: let
   vars = import variablePath;
 
   inherit

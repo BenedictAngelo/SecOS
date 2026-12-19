@@ -1,6 +1,5 @@
 {
   inputs,
-  host,
   variablePath,
   ...
 }: let

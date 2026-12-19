@@ -1,5 +1,4 @@
 {
-  host,
   pkgs,
   lib,
   wallpaperDir,
