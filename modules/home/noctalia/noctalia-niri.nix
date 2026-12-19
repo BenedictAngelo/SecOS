@@ -15,20 +15,21 @@
     settings = {
       launch_apps_as_systemd_services = true;
 
-      theme = {
+      theme = lib.mkForce {
         mode = "auto";
         source = "wallpaper";
         wallpaper_scheme = "m3-tonal-spot";
       };
+
       wallpaper = {
-        enabled = true;
-        directory = "${wallpaperDir}";
-        #directory_light = "${wallpaperDir}/light";
-        #directory_dark = "${wallpaperDir}/dark";
+        enabled = lib.mkForce true;
+        directory = lib.mkForce "${wallpaperDir}";
+
         default = {
-          path = "${wallpaperDir}/nix-wallpaper.png";
+          path = lib.mkForce "${wallpaperDir}/nix-wallpaper.png";
         };
       };
+
       location = {
         auto_locate = true;
         sunset = "20:30";
