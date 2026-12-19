@@ -14,5 +14,5 @@ in
     ./web.nix
     ./c.nix
   ]
-  ++ (if aiEnable then ./ai.nix else [ ]);
+  ++ (if aiEnable then [ ./ai.nix ] else [ ]);
 }
