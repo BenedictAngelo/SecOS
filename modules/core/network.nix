@@ -1,40 +1,24 @@
 {
-  pkgs,
   host,
+  variablePath,
+  pkgs,
   options,
   ...
-}: let
-  inherit (import ../../hosts/${host}/variables.nix) hostId;
-in {
+}:
+let
+  vars = import variablePath;
+in
+{
   networking = {
-    hostName = "${host}";
-    hostId = hostId;
+    hostName = host;
+    hostId = vars.hostId;
 
     networkmanager.enable = true;
 
-    timeServers = options.networking.timeServers.default ++ ["pool.ntp.org"];
-
     firewall = {
       enable = true;
-
-      # Globally accessible TCP ports
-      allowedTCPPorts = [
-        80
-        443
-        59010
-        59011
-        8080
-      ];
-
-      # Globally accessible UDP ports
-      allowedUDPPorts = [
-        59010
-        59011
-      ];
+      allowedTCPPorts = vars.networkingAllowedTCPPorts or [ ];
+      allowedUDPPorts = vars.networkingAllowedUDPPorts or [];
     };
   };
-
-  environment.systemPackages = with pkgs; [
-    networkmanagerapplet
-  ];
 }

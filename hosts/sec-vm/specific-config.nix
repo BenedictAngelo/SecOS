@@ -1,12 +1,10 @@
 {
-  pkgs,
-  host,
   ...
-}: {
+}:
+{
   services.openssh = {
     enable = true;
 
-    # Firewall rules are managed by network.nix
     openFirewall = false;
 
     settings = {
@@ -16,6 +14,18 @@
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
       PubkeyAuthentication = true;
+    };
+  };
+
+  services.auto-cpufreq.enable = false;
+  services.auto-cpufreq.settings = {
+    battery = {
+      governor = "powersave";
+      turbo = "never";
+    };
+    charger = {
+      governor = "performance";
+      turbo = "auto";
     };
   };
 }

@@ -39,6 +39,27 @@
   # SOPS and secret
   secretsEnable = false;
 
+  # Virtualization setup
+  virtualisationEnable = false;
+
+  # Ports allowed
+  networkingAllowedTCPPorts = [
+    # To receive SSH connections, from Host machine
+    22
+    80
+    443
+    # For SPICE protocol, from Host machine
+    5900
+
+    59010
+    59011
+    8080
+  ];
+  networkingAllowedUDPPorts = [
+    59010
+    59011
+  ];
+
   # Hyprland Settings
   hyprlandMonitorSettings = [
     {
@@ -112,5 +133,5 @@
 
   # Set network hostId if required (needed for zfs)
   # Otherwise leave as-is
-  hostId = "5ab03f50";
+  hostId = "8a09e50c";
 }

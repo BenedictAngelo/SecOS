@@ -40,6 +40,22 @@
   # SOPS and secret
   secretsEnable = true;
 
+  # Virtualization setup
+  virtualisationEnable = true;
+
+  # Ports allowed
+  networkingAllowedTCPPorts = [
+    80
+    443
+    59010
+    59011
+    8080
+  ];
+  networkingAllowedUDPPorts = [
+    59010
+    59011
+  ];
+
   # Hyprland Settings
   hyprlandMonitorSettings = [
     {
