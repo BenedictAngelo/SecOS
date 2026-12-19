@@ -40,8 +40,9 @@
   # SOPS and secret
   secretsEnable = true;
 
-  # True if its a virtual machine, false if its a physical machine
-  isVirtualMachine = false;
+  # Virtual hosting setup
+  # NOT RECOMMENDED IF PROFILE IS 'vm'
+  virtualEnable = true;
 
   # Ports allowed
   networkingAllowedTCPPorts = [
