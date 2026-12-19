@@ -1,4 +1,4 @@
-{ variablePath, ... }:
+{ variablePath, profile, ... }:
 let
   vars = import variablePath;
 
@@ -9,7 +9,6 @@ let
     terminalChoice
     helixEnable
     geminiEnable
-    isVirtualMachine
     ;
 
   # -----------------------------
@@ -92,7 +91,7 @@ in
     shellModule
     terminalModule
   ]
-  ++ (if isVirtualMachine then [ ./virtmanager.nix ] else [ ])
+  ++ (if profile == "vm" then [ ./virtmanager.nix ] else [ ])
   ++ desktopModules
   ++ optionalModules;
 }
