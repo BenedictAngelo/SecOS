@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   fonts = {
     packages = with pkgs; [
       dejavu_fonts
@@ -27,7 +27,6 @@
       powerline-fonts
       roboto
       roboto-mono
-      symbola
       terminus_font
     ];
   };
