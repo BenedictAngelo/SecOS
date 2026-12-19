@@ -1,11 +1,11 @@
 _: {
   imports = [
-    ./cli/bat.nix
-    ./cli/btop.nix
-    ./cli/cava.nix
-    ./cli/fzf.nix
-    ./cli/gh.nix
-    ./cli/git.nix
-    ./cli/lazygit.nix
+    ./bat.nix
+    ./btop.nix
+    ./cava.nix
+    ./fzf.nix
+    ./gh.nix
+    ./git.nix
+    ./lazygit.nix
   ];
 }
