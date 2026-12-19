@@ -1,10 +1,8 @@
-{...}: {
+{lib, ...}: {
   qt = {
     enable = true;
-    platformTheme.name = "qtct";
+    platformTheme.name = lib.mkForce "qtct";
   };
 
-  home.sessionVariables = {
-    QT_QPA_PLATFORMTHEME = "qt6ct";
-  };
+  home.sessionVariables.QT_QPA_PLATFORMTHEME = lib.mkForce "qt6ct";
 }
