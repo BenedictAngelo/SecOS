@@ -3,19 +3,20 @@
   config,
   host,
   ...
-}:
-let
+}: let
   ghostHome = "${config.xdg.configHome}/ghostty";
   shaderFile = "${ghostHome}/shaders/shader.glsl";
   vars = import ../../../hosts/${host}/variables.nix;
-  inherit (vars)
+  inherit
+    (vars)
     barChoice
     ;
 
   themeChoice =
-    if barChoice == "hyprland" then "dark:catppuccin-mocha,light:catppuccin-mocha" else "noctalia";
-in
-{
+    if barChoice == "hyprland"
+    then "dark:catppuccin-mocha,light:catppuccin-mocha"
+    else "noctalia";
+in {
   # Install Ghostty theme(s) so referenced names resolve even if the package's share/themes doesn't include them
   home.file = {
     "${ghostHome}/themes/catppuccin-mocha".source = ./ghostty-themes/catppuccin-mocha;
@@ -54,8 +55,8 @@ in
       custom-shader-animation = "always";
       term = "xterm-256color";
       confirm-close-surface = "false";
-      #font-family = "JetBrainsMono Nerd Font Mono";
-      #font-size = 13;
+      font-family = "JetBrainsMono Nerd Font Mono";
+      font-size = 13;
       theme = "${themeChoice}";
       adjust-cell-height = "10%";
       window-theme = "dark";

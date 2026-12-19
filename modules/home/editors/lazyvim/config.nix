@@ -1,9 +1,4 @@
-{
-  lazyvim,
-  ...
-}:
-{
-
+{lazyvim, ...}: {
   programs.lazyvim = {
     config = {
       options = ''
@@ -26,5 +21,4 @@
       '';
     };
   };
-
 }

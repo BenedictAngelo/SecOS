@@ -2,8 +2,7 @@
   pkgs,
   unstable,
   ...
-}:
-{
+}: {
   home.packages = [
     unstable.rustc
     unstable.cargo
@@ -19,15 +18,18 @@
     unstable.wasm-bindgen-cli_0_2_129
     unstable.topcoat-cli
     (unstable.trunk.overrideAttrs (old: {
-      buildInputs = (old.buildInputs or [ ]) ++ [
-        pkgs.zstd.dev
-      ];
+      buildInputs =
+        (old.buildInputs or [])
+        ++ [
+          pkgs.zstd.dev
+        ];
     }))
     (unstable.dioxus-cli.overrideAttrs (old: {
-      buildInputs = (old.buildInputs or [ ]) ++ [
-        unstable.zstd.dev
-      ];
+      buildInputs =
+        (old.buildInputs or [])
+        ++ [
+          unstable.zstd.dev
+        ];
     }))
   ];
-
 }

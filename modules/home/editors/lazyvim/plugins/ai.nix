@@ -1,9 +1,4 @@
-{
-  lazyvim,
-  ...
-}:
-{
-
+{lazyvim, ...}: {
   programs.lazyvim = {
     plugins = {
       codecompanion = ''

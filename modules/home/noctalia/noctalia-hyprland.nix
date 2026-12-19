@@ -1,47 +1,38 @@
-{
-  pkgs,
-  inputs,
-  lib,
-  ...
-}: let
-  system = pkgs.stdenv.hostPlatform.system;
-  noctaliaPkg = inputs.noctalia.packages.${system}.default;
-  noctaliaServiceEntrypoint = pkgs.writeShellScript "noctalia-service-entrypoint" ''
-    set -euo pipefail
+{...}: {
+  imports = [
+    ./common.nix
+  ];
 
-    ${pkgs.psmisc}/bin/killall -q waybar 2>/dev/null || true
-    ${pkgs.procps}/bin/pkill -x waybar 2>/dev/null || true
-    ${pkgs.psmisc}/bin/killall -q swaync 2>/dev/null || true
-    ${pkgs.procps}/bin/pkill -x swaync 2>/dev/null || true
-    ${pkgs.procps}/bin/pkill -x noctalia 2>/dev/null || true
-    ${pkgs.procps}/bin/pkill -f noctalia-shell 2>/dev/null || true
-    ${pkgs.coreutils}/bin/sleep 0.4
+  wayland.windowManager.hyprland.extraLuaFiles.noctalia = {
+    content = ''
+      -- Noctalia panels
+      hl.bind("SUPER + S", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))
+      hl.bind("SUPER + N", hl.dsp.exec_cmd("noctalia msg panel-toggle notifications"))
+      hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
+      hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
 
-    exec ${noctaliaPkg}/bin/noctalia
-  '';
-in {
-  home.packages = [noctaliaPkg];
-  systemd.user.services.noctalia = {
-    Unit = {
-      Description = "Noctalia panel service";
-      PartOf = ["hyprland-session.target"];
-      After = ["hyprland-session.target"];
-    };
-    Service = {
-      Type = "simple";
-      ExecStart = "${noctaliaServiceEntrypoint}";
-      Restart = "on-failure";
-      RestartSec = "1";
-    };
+      -- Audio
+      hl.bind("XF86AudioMute", hl.dsp.exec_cmd("noctalia msg volume-mute"))
+      hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up"), {
+        repeating = true,
+      })
+      hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down"), {
+        repeating = true,
+      })
+
+      -- Brightness
+      hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up"), {
+        repeating = true,
+      })
+      hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down"), {
+        repeating = true,
+      })
+
+      -- Screenshots
+      hl.bind("Print", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+      hl.bind("CTRL + Print", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
+      hl.bind("SHIFT + Print", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen pick"))
+      hl.bind("CTRL + SHIFT + Print", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen all"))
+    '';
   };
-
-  # Ensure declarative v5 config directory exists
-  home.activation.ensureNoctaliaConfigDir = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    set -eu
-    DEST="$HOME/.config/noctalia"
-
-    if [ ! -d "$DEST" ]; then
-      $DRY_RUN_CMD mkdir -p "$DEST"
-    fi
-  '';
 }

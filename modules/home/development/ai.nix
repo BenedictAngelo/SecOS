@@ -2,8 +2,7 @@
   pkgs,
   unstable,
   ...
-}:
-{
+}: {
   home.packages = [
     pkgs.claude-code
   ];

@@ -1,8 +1,4 @@
-{
-  lazyvim,
-  ...
-}:
-{
+{lazyvim, ...}: {
   programs.lazyvim = {
     plugins = {
       snacks-explorer-hidden-files = ''

@@ -4,8 +4,7 @@
   host,
   username,
   ...
-}:
-let
+}: let
   vars = import ../../hosts/${host}/variables.nix;
   securityEnable = vars.securityToolsEnable or false;
 
@@ -117,16 +116,16 @@ let
 
   # Python libs used by many security scripts. This replaces plain `python3`.
   pythonSec = pkgs.python3.withPackages (
-    ps: with ps; [
-      pwntools
-      scapy
-      impacket
-      requests
-      pycryptodome
-    ]
+    ps:
+      with ps; [
+        pwntools
+        scapy
+        impacket
+        requests
+        pycryptodome
+      ]
   );
-in
-{
+in {
   config = lib.mkIf securityEnable {
     environment.systemPackages =
       recon
@@ -138,14 +137,14 @@ in
       ++ forensics
       ++ defense
       ++ privacy
-      ++ [ pythonSec ];
+      ++ [pythonSec];
 
     # Wireshark: GUI package plus the group that allows capturing without root.
     programs.wireshark = {
       enable = true;
       package = pkgs.wireshark; # default is wireshark-cli (no GUI)
     };
-    users.users.${username}.extraGroups = [ "wireshark" ];
+    users.users.${username}.extraGroups = ["wireshark"];
 
     # Handy path for wordlists, e.g. gobuster -w $SECLISTS/Discovery/Web-Content/common.txt
     environment.variables.SECLISTS = "${pkgs.seclists}/share/wordlists/seclists";

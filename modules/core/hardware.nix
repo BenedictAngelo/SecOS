@@ -1,9 +1,9 @@
-{ pkgs, ... }: {
+{pkgs, ...}: {
   hardware = {
     sane = {
       enable = true;
-      extraBackends = [ pkgs.sane-airscan ];
-      disabledDefaultBackends = [ "escl" ];
+      extraBackends = [pkgs.sane-airscan];
+      disabledDefaultBackends = ["escl"];
     };
     # Ucomment only if you have a Logitech wireless mouse or keyboard. Otherwise, it will cause issues with the Logitech Unifying Receiver.
     # logitech.wireless.enable = false;

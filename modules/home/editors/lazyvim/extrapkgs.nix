@@ -2,8 +2,7 @@
   pkgs,
   lazyvim,
   ...
-}:
-{
+}: {
   programs.lazyvim = {
     extraPackages = with pkgs; [
       # Existing tools

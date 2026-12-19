@@ -1,6 +1,4 @@
-{ ... }:
-
-{
+{...}: {
   programs.zsh.zsh-abbr = {
     enable = true;
 

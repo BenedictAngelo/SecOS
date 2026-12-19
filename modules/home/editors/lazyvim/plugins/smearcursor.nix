@@ -1,8 +1,4 @@
-{
-  lazyvim,
-  ...
-}:
-{
+{lazyvim, ...}: {
   programs.lazyvim = {
     plugins = {
       smear-cursor = ''
@@ -52,5 +48,4 @@
       '';
     };
   };
-
 }

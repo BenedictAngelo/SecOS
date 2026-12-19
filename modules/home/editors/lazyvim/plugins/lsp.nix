@@ -1,8 +1,4 @@
-{
-  lazyvim,
-  ...
-}:
-{
+{lazyvim, ...}: {
   programs.lazyvim = {
     plugins = {
       lsp-config = ''

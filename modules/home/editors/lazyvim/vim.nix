@@ -1,8 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-{
+{pkgs, ...}: {
   programs.vim = {
     enable = true;
     extraConfig = ''
@@ -34,5 +30,4 @@
       set linebreak
     '';
   };
-
 }

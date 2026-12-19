@@ -1,12 +1,17 @@
-{ pkgs, host, ... }:
-let
+{
+  pkgs,
+  host,
+  ...
+}: let
   vars = import ../../../hosts/${host}/variables.nix;
 
   inherit (vars) shellChoice;
 
-  shellModule = if shellChoice == "zsh" then ./zsh else ./fish;
-in
-{
+  shellModule =
+    if shellChoice == "zsh"
+    then ./zsh
+    else ./fish;
+in {
   programs.zed-editor = {
     enable = true;
 
@@ -102,11 +107,11 @@ in
 
       # Use system theme.
       /*
-        theme = {
-          mode = "system";
-          dark = "One Dark";
-          light = "One Light";
-        };
+      theme = {
+        mode = "system";
+        dark = "One Dark";
+        light = "One Light";
+      };
       */
 
       # Font

@@ -1,6 +1,8 @@
-{ pkgs, host, ... }:
-
 {
+  pkgs,
+  host,
+  ...
+}: {
   services.openssh = {
     enable = true;
 
@@ -16,5 +18,4 @@
       PubkeyAuthentication = true;
     };
   };
-
 }

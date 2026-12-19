@@ -1,8 +1,4 @@
-{
-  lazyvim,
-  ...
-}:
-{
+{lazyvim, ...}: {
   programs.lazyvim = {
     enable = true;
     pluginSource = "latest";

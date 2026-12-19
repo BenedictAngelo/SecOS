@@ -1,6 +1,4 @@
-{ ... }:
-
-{
+{...}: {
   programs.zsh = {
     # ---------------------------------------------
     # Command autosuggestions (Fish-like ghost text)
@@ -42,8 +40,8 @@
 
     historySubstringSearch = {
       enable = true;
-      searchUpKey = [ "^[[A" ];
-      searchDownKey = [ "^[[B" ];
+      searchUpKey = ["^[[A"];
+      searchDownKey = ["^[[B"];
     };
 
     # ---------------------------------------------

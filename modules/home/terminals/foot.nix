@@ -3,9 +3,7 @@
   pkgs,
   config,
   ...
-}:
-
-let
+}: let
   footHome = "${config.xdg.configHome}/foot";
   noctaliaTheme = "${footHome}/themes/noctalia";
   activeTheme = "${footHome}/theme.conf";
@@ -38,8 +36,7 @@ let
     cursor=1e1e2e cdd6f4
     alpha=1.0
   '';
-in
-{
+in {
   programs.foot = {
     enable = true;
     package = pkgs.foot;
@@ -105,7 +102,7 @@ in
     };
   };
 
-  home.activation.footThemeSelector = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  home.activation.footThemeSelector = lib.hm.dag.entryAfter ["writeBoundary"] ''
     run ${pkgs.coreutils}/bin/mkdir -p "${footHome}"
 
     if [ -f "${noctaliaTheme}" ]; then

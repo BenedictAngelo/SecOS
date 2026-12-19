@@ -1,6 +1,4 @@
-{ ... }:
-
-{
+{...}: {
   programs.zsh.initContent = ''
     # Right arrow accepts the complete autosuggestion
     bindkey '^[[C' autosuggest-accept

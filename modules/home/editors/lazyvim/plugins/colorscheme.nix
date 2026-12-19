@@ -1,8 +1,4 @@
-{
-  lazyvim,
-  ...
-}:
-{
+{lazyvim, ...}: {
   programs.lazyvim = {
     plugins = {
       colorscheme = ''
@@ -83,7 +79,6 @@
 
         return {}
       '';
-
     };
   };
 }

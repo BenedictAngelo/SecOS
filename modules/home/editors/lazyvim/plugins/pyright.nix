@@ -1,8 +1,4 @@
-{
-  lazyvim,
-  ...
-}:
-{
+{lazyvim, ...}: {
   programs.lazyvim = {
     plugins = {
       noice-pyright = ''
@@ -32,5 +28,4 @@
       '';
     };
   };
-
 }

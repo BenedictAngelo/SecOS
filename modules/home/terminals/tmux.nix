@@ -3,16 +3,15 @@
   host,
   inputs,
   ...
-}:
-
-let
+}: let
   vars = import ../../../hosts/${host}/variables.nix;
   inherit (vars) shellChoice;
 
-  shellPackage = if shellChoice == "zsh" then pkgs.zsh else pkgs.fish;
-
-in
-{
+  shellPackage =
+    if shellChoice == "zsh"
+    then pkgs.zsh
+    else pkgs.fish;
+in {
   nixpkgs.overlays = [
     inputs.tmux-which-key.overlays.default
   ];

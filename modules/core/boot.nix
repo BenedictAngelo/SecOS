@@ -13,8 +13,7 @@
   config,
   host,
   ...
-}:
-let
+}: let
   vars = import ../../hosts/${host}/variables.nix;
 
   validTypes = [
@@ -25,10 +24,9 @@ let
   requested = lib.toLower (vars.kernelType or "normal");
 
   kernelType =
-    if builtins.elem requested validTypes then
-      requested
-    else
-      lib.warn ''kernelType "${requested}" is not one of: ${lib.concatStringsSep ", " validTypes}. Falling back to "normal".'' "normal";
+    if builtins.elem requested validTypes
+    then requested
+    else lib.warn ''kernelType "${requested}" is not one of: ${lib.concatStringsSep ", " validTypes}. Falling back to "normal".'' "normal";
 
   # Attributes are lazy, so only the selected kernel is ever evaluated.
   kernels = {
@@ -40,8 +38,7 @@ let
 
     fast = pkgs.linuxPackages_zen;
   };
-in
-{
+in {
   config = lib.mkMerge [
     # -----------------------------------------------------------------------
     # Always applied
@@ -49,8 +46,8 @@ in
     {
       boot = {
         kernelPackages = kernels.${kernelType};
-        kernelModules = [ "v4l2loopback" ];
-        extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
+        kernelModules = ["v4l2loopback"];
+        extraModulePackages = [config.boot.kernelPackages.v4l2loopback];
         kernel.sysctl = {
           "vm.max_map_count" = 2147483642;
         };

@@ -3,8 +3,7 @@
   username,
   projectName,
   ...
-}:
-{
+}: {
   programs.nh = {
     enable = true;
     clean = {

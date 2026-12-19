@@ -1,4 +1,8 @@
-{ pkgs, unstable, ... }: {
+{
+  pkgs,
+  unstable,
+  ...
+}: {
   home.packages = [
     # Minecraft
     pkgs.jdk25

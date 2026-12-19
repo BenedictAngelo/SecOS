@@ -1,5 +1,5 @@
 # Fish-only settings. Shared commands and aliases live in modules/home/scripts.
-{ ... }: {
+{...}: {
   programs.fish = {
     enable = true;
 

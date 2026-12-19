@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.drivers.nvidia-amd-hybrid;
 in {
   options.drivers.nvidia-amd-hybrid = {

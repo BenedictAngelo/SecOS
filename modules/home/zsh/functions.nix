@@ -1,4 +1,4 @@
-{ ... }: {
+{...}: {
   programs.zsh.initContent = ''
     # Must stay a shell function: it changes this shell's working directory,
     # which a separate script process cannot do.

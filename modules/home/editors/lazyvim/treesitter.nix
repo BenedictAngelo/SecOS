@@ -2,8 +2,7 @@
   lazyvim,
   pkgs,
   ...
-}:
-{
+}: {
   programs.lazyvim = {
     treesitterParsers = with pkgs.vimPlugins.nvim-treesitter.grammarPlugins; [
       wgsl # WebGPU Shading Language

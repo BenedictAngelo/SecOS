@@ -1,6 +1,4 @@
-{ profile, ... }:
-
-{
+{profile, ...}: {
   services = {
     upower.enable = true;
     libinput.enable = true;

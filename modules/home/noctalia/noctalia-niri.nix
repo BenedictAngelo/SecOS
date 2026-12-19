@@ -1,67 +1,31 @@
-{
-  inputs,
-  wallpaperDir,
-  lib,
-  ...
-}:
-{
+{...}: {
   imports = [
-    inputs.noctalia.homeModules.default
+    ./common.nix
   ];
 
-  programs.noctalia = {
-    enable = true;
-    systemd.enable = true;
+  wayland.windowManager.niri.settings.binds = {
+    # Panels
+    "Mod+S".spawn-sh = "noctalia msg panel-toggle control-center";
+    "Mod+N".spawn-sh = "noctalia msg panel-toggle notifications";
+    "Mod+Shift+N".spawn-sh = "noctalia msg settings-toggle";
+    "Mod+Space".spawn-sh = "noctalia msg panel-toggle launcher";
 
-    settings = {
-      launch_apps_as_systemd_services = true;
+    # Audio
+    "XF86AudioRaiseVolume".spawn-sh = "noctalia msg volume-up";
+    "XF86AudioLowerVolume".spawn-sh = "noctalia msg volume-down";
+    "XF86AudioMute".spawn-sh = "noctalia msg volume-mute";
 
-      theme = lib.mkForce {
-        mode = "auto";
-        source = "wallpaper";
-        wallpaper_scheme = "m3-tonal-spot";
-      };
+    # Brightness
+    "XF86MonBrightnessUp".spawn-sh = "noctalia msg brightness-up";
+    "XF86MonBrightnessDown".spawn-sh = "noctalia msg brightness-down";
 
-      wallpaper = {
-        enabled = lib.mkForce true;
-        directory = lib.mkForce "${wallpaperDir}";
-
-        default = {
-          path = lib.mkForce "${wallpaperDir}/nix-wallpaper.png";
-        };
-      };
-
-      location = {
-        auto_locate = true;
-        sunset = "20:30";
-        sunrise = "07:30";
-      };
-    };
+    # Screenshots
+    "Print".spawn-sh = "noctalia msg screenshot-region";
+    "Ctrl+Print".spawn-sh = "noctalia msg screenshot-fullscreen";
+    "Shift+Print".spawn-sh = "noctalia msg screenshot-fullscreen pick";
+    "Ctrl+Shift+Print".spawn-sh = "noctalia msg screenshot-fullscreen all";
   };
 
-  xdg.configFile."niri/others.kdl".text = ''
-    // Started by programs.noctalia.systemd.enable; uncomment if it doesn't start
-    //spawn-at-startup "noctalia"
-
-    binds {
-        Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
-        Mod+N { spawn-sh "noctalia msg panel-toggle notifications"; }
-        Mod+Shift+N { spawn-sh "noctalia msg settings-toggle"; }
-        Mod+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
-
-        XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }
-        XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down"; }
-        XF86AudioMute { spawn-sh "noctalia msg volume-mute"; }
-
-        XF86MonBrightnessUp { spawn-sh "noctalia msg brightness-up"; }
-        XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-down"; }
-
-        Print { spawn-sh "noctalia msg screenshot-region"; }
-        Ctrl+Print { spawn-sh "noctalia msg screenshot-fullscreen"; }
-        Shift+Print { spawn-sh "noctalia msg screenshot-fullscreen pick"; }
-        Ctrl+Shift+Print { spawn-sh "noctalia msg screenshot-fullscreen all"; }
-    }
-
-    include "noctalia.kdl"
-  '';
+  # External Noctalia Niri configuration / hooks.
+  wayland.windowManager.niri.settings.include = "noctalia.kdl";
 }

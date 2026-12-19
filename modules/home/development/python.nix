@@ -1,8 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-{
+{pkgs, ...}: {
   home.packages = [
     # ─────────────────────────────────────────────
     # Python
@@ -45,7 +41,7 @@
     text = ''
       #!/bin/sh
       exec ${
-        pkgs.python3.withPackages (p: [ p.requests ])
+        pkgs.python3.withPackages (p: [p.requests])
       }/bin/python3 "$HOME/.config/waybar/scripts/Weather.py" "$@"
     '';
     executable = true;

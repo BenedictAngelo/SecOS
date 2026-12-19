@@ -1,8 +1,4 @@
-{
-  lazyvim,
-  ...
-}:
-{
+{lazyvim, ...}: {
   imports = [
     lazyvim.homeManagerModules.default
     ./core.nix

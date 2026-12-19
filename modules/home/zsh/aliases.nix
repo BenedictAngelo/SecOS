@@ -1,6 +1,4 @@
-{ ... }:
-
-{
+{...}: {
   programs.zsh.shellAliases = {
     homecheck = ''echo "Home manager working great"'';
 
