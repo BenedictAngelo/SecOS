@@ -388,22 +388,6 @@
         "type": "github"
       }
     },
-    "paprika-vdagent": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794220534,
-        "narHash": "sha256-F45QqR3rr4nnpLBBaIPobp55OfH6Djn0unuV3sbswiQ=",
-        "owner": "thelicato",
-        "repo": "paprika-vdagent",
-        "rev": "9d9f8f27d74e24c89d29ea558922c477bd852278",
-        "type": "github"
-      },
-      "original": {
-        "owner": "thelicato",
-        "repo": "paprika-vdagent",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "alejandra": "alejandra",
@@ -413,7 +397,6 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
-        "paprika-vdagent": "paprika-vdagent",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
         "tmux-which-key": "tmux-which-key",
