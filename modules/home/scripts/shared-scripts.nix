@@ -8,7 +8,8 @@
   pkgs,
   projectName,
   ...
-}: let
+}:
+let
   # ---------------------------------------------------------------------------
   # Aliases shared by fish and zsh (defined once here)
   # ---------------------------------------------------------------------------
@@ -56,7 +57,6 @@
 
     # Update flake inputs
     update = inProject ''
-      gitquick
 
       if nix flake update; then
         echo "✅ Update successful"
@@ -68,7 +68,6 @@
 
     # NixOS test rebuild (activates, but is not the boot default)
     test-rebuild = inProject ''
-      gitquick
 
       if sudo nixos-rebuild test --flake ".#$HOST"; then
         echo "✅ Test rebuild successful (not set as boot default)"
@@ -80,11 +79,9 @@
 
     # NixOS rebuild
     rebuild = inProject ''
-      gitquick
 
       if sudo nixos-rebuild switch --flake ".#$HOST"; then
         echo "✅ Rebuild successful"
-        gitfull
       else
         echo "❌ Rebuild failed, not pushing"
         exit 1
@@ -110,7 +107,8 @@
       clean && optimise
     '';
   };
-in {
+in
+{
   home.packages = lib.mapAttrsToList (name: body: pkgs.writeShellScriptBin name body) scripts;
 
   programs.fish.shellAliases = aliases;
