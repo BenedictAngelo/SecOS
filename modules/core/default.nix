@@ -22,7 +22,6 @@ in
     ./locks.nix
     ./ly.nix
     ./services.nix
-    ./secrets.nix
     ./syncthing.nix
     ./system.nix
     ./thunar.nix
