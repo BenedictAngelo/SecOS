@@ -4,12 +4,13 @@
   ...
 }:
 let
-  inherit (import variablePath)
+  var = import variablePath;
+  inherit (var)
     consoleKeyMap
     desktopChoice
     timeZone
     ;
-  whatConsoleKeyMap = consoleKeyMap or "us";
+  whatConsoleKeyMap = var.consoleKeyMap or "us";
   currentDesktop =
     if
       builtins.elem desktopChoice [
