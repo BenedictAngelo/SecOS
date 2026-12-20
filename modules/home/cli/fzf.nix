@@ -4,13 +4,11 @@
   unstable,
   variablePath,
   ...
-}: let
-  accent = "#" + config.lib.stylix.colors.base0D;
-  foreground = "#" + config.lib.stylix.colors.base05;
-  muted = "#" + config.lib.stylix.colors.base03;
-
-  desktopChoice = (import variablePath).desktopChoice;
-in {
+}:
+let
+  whatDesktopChoice = (import variablePath).desktopChoice;
+in
+{
   programs.fzf = lib.mkMerge [
     {
       enable = true;
@@ -18,7 +16,7 @@ in {
       enableZshIntegration = true;
     }
 
-    (lib.mkIf (desktopChoice == "noctalia-hyprland") {
+    (lib.mkIf (whatDesktopChoice == "noctalia-hyprland") {
       colors = {
         "fg+" = accent;
         "bg+" = "-1";
