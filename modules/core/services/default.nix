@@ -17,9 +17,8 @@ let
     };
 in
 {
-  imports = [
-    (if printEnable then ./printing.nix else null)
-  ];
+
+  imports = if printEnable then [ ./printing.nix ] else [ ];
   systemd.services = lib.mapAttrs' mkHmActivationEnv config.home-manager.users;
 
   services = {
