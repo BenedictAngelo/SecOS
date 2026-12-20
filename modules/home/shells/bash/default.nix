@@ -14,7 +14,7 @@
       fastfetch
 
       # Custom prompt
-      PS1='╭[\u@\h]:\w\n╰> '
+      PS1='[\u@\h]:\w\n> \n'
 
       # PATH (Nix-safe way)
       export PATH="$HOME/.cargo/bin:$PATH"

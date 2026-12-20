@@ -14,15 +14,16 @@
 in {
   imports =
     [
+      ./authentication
       ./boot
       ./fonts
+      ./greeter
       ./hardware
       ./network
       ./nfs
       ./nh
       ./quickshell
       ./packages
-      ./authentication
       ./services
       ./syncthing
       ./system
