@@ -28,7 +28,6 @@ in
     ./user.nix
     ./xserver.nix
     ./cachix.nix
-    inputs.stylix.nixosModules.stylix
   ]
   ++ (if vars.virtualEnable then [ ./virtualization.nix ] else [ ])
   ++ (if vars.secretsEnable then [ ./secrets.nix ] else [ ])
