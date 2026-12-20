@@ -2,17 +2,19 @@
   host,
   variablePath,
   ...
-}:
-let
+}: let
   var = import variablePath;
-  inherit (var)
+  inherit
+    (var)
     hostId
     networkingAllowedTCPPorts
     networkingAllowedUDPPorts
     ;
-  whatHostId = if hostId == null then "null" else hostId;
-in
-{
+  whatHostId =
+    if hostId == null
+    then "null"
+    else hostId;
+in {
   networking = {
     hostName = host;
     hostId = whatHostId;
@@ -21,8 +23,8 @@ in
 
     firewall = {
       enable = true;
-      allowedTCPPorts = var.networkingAllowedTCPPorts or [ ];
-      allowedUDPPorts = var.networkingAllowedUDPPorts or [ ];
+      allowedTCPPorts = var.networkingAllowedTCPPorts or [];
+      allowedUDPPorts = var.networkingAllowedUDPPorts or [];
     };
   };
 }

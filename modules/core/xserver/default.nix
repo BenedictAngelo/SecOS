@@ -1,11 +1,7 @@
-{
-  variablePath,
-  ...
-}:
-
-let
+{variablePath, ...}: let
   var = import variablePath;
-  inherit (var)
+  inherit
+    (var)
     keyboardLayout
     keyboardVariant
     ;
@@ -23,36 +19,39 @@ let
     "altgr-intl"
   ];
 
-  normalizeUSVariant = v: if v == "us-intl" then "intl" else v;
+  normalizeUSVariant = v:
+    if v == "us-intl"
+    then "intl"
+    else v;
 
   # If layout itself is a US variant (e.g., "dvorak", "us-intl"),
   # normalize layout to "us".
   layoutFromLayout =
-    if builtins.elem selectedKeyboardLayout usVariants then "us" else selectedKeyboardLayout;
+    if builtins.elem selectedKeyboardLayout usVariants
+    then "us"
+    else selectedKeyboardLayout;
 
   variantFromLayout =
-    if builtins.elem selectedKeyboardLayout usVariants then
-      normalizeUSVariant selectedKeyboardLayout
-    else
-      "";
+    if builtins.elem selectedKeyboardLayout usVariants
+    then normalizeUSVariant selectedKeyboardLayout
+    else "";
 
   # If the provided variant is a US variant, force layout to "us".
   layoutFromVariant =
-    if builtins.elem selectedKeyboardVariant usVariants then "us" else layoutFromLayout;
+    if builtins.elem selectedKeyboardVariant usVariants
+    then "us"
+    else layoutFromLayout;
 
   variantFinal =
-    if builtins.elem selectedKeyboardVariant usVariants then
-      normalizeUSVariant selectedKeyboardVariant
-    else if variantFromLayout != "" then
-      variantFromLayout
-    else
-      selectedKeyboardVariant;
+    if builtins.elem selectedKeyboardVariant usVariants
+    then normalizeUSVariant selectedKeyboardVariant
+    else if variantFromLayout != ""
+    then variantFromLayout
+    else selectedKeyboardVariant;
 
   xkbLayout = layoutFromVariant;
   xkbVariant = variantFinal;
-
-in
-{
+in {
   services.xserver = {
     enable = false;
 

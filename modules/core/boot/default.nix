@@ -7,16 +7,13 @@
 #   "fast"     Zen kernel, tuned for desktop responsiveness and gaming
 #
 # Any other value prints a warning and falls back to "normal".
-
 {
   pkgs,
   lib,
   config,
   variablePath,
   ...
-}:
-
-let
+}: let
   var = import variablePath;
   inherit (var) kernelType;
 
@@ -29,8 +26,8 @@ let
   requestedKernelType = lib.toLower (var.kernelType or "normal");
 
   selectedKernelType =
-    if builtins.elem requestedKernelType validTypes then
-      requestedKernelType
+    if builtins.elem requestedKernelType validTypes
+    then requestedKernelType
     else
       lib.warn ''
         kernelType "${requestedKernelType}" is not one of:
@@ -47,9 +44,7 @@ let
 
     fast = pkgs.linuxPackages_zen;
   };
-
-in
-{
+in {
   config = lib.mkMerge [
     # -----------------------------------------------------------------------
     # Always applied
@@ -58,7 +53,7 @@ in
       boot = {
         kernelPackages = kernels.${selectedKernelType};
 
-        kernelModules = [ "v4l2loopback" ];
+        kernelModules = ["v4l2loopback"];
         extraModulePackages = [
           config.boot.kernelPackages.v4l2loopback
         ];

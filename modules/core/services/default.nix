@@ -4,21 +4,20 @@
   profile,
   variablePath,
   ...
-}:
-let
+}: let
   inherit (import variablePath) printEnable;
-  mkHmActivationEnv =
-    name: _:
+  mkHmActivationEnv = name: _:
     lib.nameValuePair "home-manager-${name}" {
       environment = {
         GIO_USE_VFS = "local";
         GVFS_DISABLE_FUSE = "1";
       };
     };
-in
-{
-
-  imports = if printEnable then [ ./printing.nix ] else [ ];
+in {
+  imports =
+    if printEnable
+    then [./printing.nix]
+    else [];
   systemd.services = lib.mapAttrs' mkHmActivationEnv config.home-manager.users;
 
   services = {

@@ -49,7 +49,7 @@ in {
 
     users.${username} = {
       imports = [
-        ./../home
+        ../../home
         ./../../hosts/${host}/home-packages.nix
       ];
 
