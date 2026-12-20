@@ -18,7 +18,7 @@
 
       function fish_prompt
         set -l dir (string replace -r "^$HOME" "~" -- $PWD)
-        printf '[%s@%s]:%s\n> \n' \
+        printf '\n[%s@%s]:%s\n> ' \
           $USER (hostname -s) $dir
       end
 

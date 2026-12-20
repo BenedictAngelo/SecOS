@@ -4,6 +4,6 @@
     fastfetch
 
     # Custom prompt
-    PROMPT=$'[%n@%m]:%~\n> \n'
+    PROMPT=$'\n[%n@%m]:%~\n> '
   '';
 }
