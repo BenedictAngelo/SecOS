@@ -15,15 +15,6 @@ in {
     }
 
     (lib.mkIf (whatDesktopChoice == "noctalia-hyprland") {
-      colors = {
-        "fg+" = accent;
-        "bg+" = "-1";
-        "fg" = foreground;
-        "bg" = "-1";
-        "prompt" = muted;
-        "pointer" = accent;
-      };
-
       defaultOptions = [
         "--margin=1"
         "--layout=reverse"
