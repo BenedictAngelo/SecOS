@@ -3,34 +3,52 @@
   host,
   variablePath,
   ...
-}:
-let
-  # Import the host-specific variables.nix
-  vars = import variablePath;
-in
-{
-  imports = [
-    ./boot.nix
-    ./fonts.nix
-    ./hardware.nix
-    ./network.nix
-    ./nfs.nix
-    ./nh.nix
-    ./quickshell.nix
-    ./packages.nix
-    ./printing.nix
-    ./locks.nix
-    ./ly.nix
-    ./services.nix
-    ./syncthing.nix
-    ./system.nix
-    ./thunar.nix
-    ./user.nix
-    ./xserver.nix
-    ./cachix.nix
-  ]
-  ++ (if vars.virtualEnable then [ ./virtualization.nix ] else [ ])
-  ++ (if vars.secretsEnable then [ ./secrets.nix ] else [ ])
-  ++ (if vars.flatpakEnable then [ ./flatpak.nix ] else [ ])
-  ++ (if vars.gamingToolsEnable then [ ./gaming.nix ] else [ ]);
+}: let
+  inherit
+    (import variablePath)
+    virtualEnable
+    secretsEnable
+    flatpakEnable
+    gamingToolsEnable
+    ;
+in {
+  imports =
+    [
+      ./boot
+      ./fonts
+      ./hardware
+      ./network
+      ./nfs
+      ./nh
+      ./quickshell
+      ./packages
+      ./authentication
+      ./services
+      ./syncthing
+      ./system
+      ./file-manager
+      ./user
+      ./xserver
+      ./cachix
+    ]
+    ++ (
+      if virtualEnable
+      then [./virtualization]
+      else []
+    )
+    ++ (
+      if secretsEnable
+      then [./sops]
+      else []
+    )
+    ++ (
+      if flatpakEnable
+      then [./flatpak]
+      else []
+    )
+    ++ (
+      if gamingToolsEnable
+      then [./gaming]
+      else []
+    );
 }

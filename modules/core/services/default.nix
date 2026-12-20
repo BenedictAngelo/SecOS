@@ -2,8 +2,10 @@
   config,
   lib,
   profile,
+  variablePath,
   ...
 }: let
+  inherit (import variablePath) printEnable;
   mkHmActivationEnv = name: _:
     lib.nameValuePair "home-manager-${name}" {
       environment = {
@@ -12,6 +14,13 @@
       };
     };
 in {
+  imports = [
+    (
+      if printEnable
+      then [./printing.nix]
+      else []
+    )
+  ];
   systemd.services = lib.mapAttrs' mkHmActivationEnv config.home-manager.users;
 
   services = {

@@ -4,15 +4,13 @@
   unstable,
   variablePath,
   ...
-}:
-let
+}: let
   accent = "#" + config.lib.stylix.colors.base0D;
   foreground = "#" + config.lib.stylix.colors.base05;
   muted = "#" + config.lib.stylix.colors.base03;
 
   desktopChoice = (import variablePath).desktopChoice;
-in
-{
+in {
   programs.fzf = lib.mkMerge [
     {
       enable = true;

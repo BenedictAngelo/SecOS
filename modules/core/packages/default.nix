@@ -5,11 +5,8 @@
   lib,
   variablePath,
   ...
-}:
-let
-  vars = import variablePath;
-
-  inherit (vars) desktopChoice;
+}: let
+  inherit (import variablePath) desktopChoice;
 
   # ---------------------------------------------------------------------------
   # Feature flags derived from desktopChoice
@@ -30,20 +27,22 @@ let
   # Compositor (Hyprland, otherwise Niri)
   # ---------------------------------------------------------------------------
   compositorPrograms =
-    if isHyprland then
-      {
-        hyprland = {
-          enable = true;
-          withUWSM = false;
-        };
-        hyprlock.enable = true;
-      }
-    else
-      {
-        niri.enable = true;
+    if isHyprland
+    then {
+      hyprland = {
+        enable = true;
+        withUWSM = false;
       };
+      hyprlock.enable = true;
+    }
+    else {
+      niri.enable = true;
+    };
 
-  xwaylandPkg = if isNiriWithSatellite then pkgs.xwayland-satellite else pkgs.xwayland;
+  xwaylandPkg =
+    if isNiriWithSatellite
+    then pkgs.xwayland-satellite
+    else pkgs.xwayland;
 
   # ---------------------------------------------------------------------------
   # Optional package sets (only added when their feature is active)
@@ -64,29 +63,28 @@ let
     waybar
     waypaper
   ];
+in {
+  programs =
+    {
+      neovim = {
+        enable = true;
+        defaultEditor = true;
+      };
 
-in
-{
-  programs = {
-    neovim = {
-      enable = true;
-      defaultEditor = true;
-    };
+      firefox.enable = false;
 
-    firefox.enable = false;
+      dconf.enable = true;
+      seahorse.enable = true;
 
-    dconf.enable = true;
-    seahorse.enable = true;
+      fuse.userAllowOther = true;
+      mtr.enable = true;
 
-    fuse.userAllowOther = true;
-    mtr.enable = true;
-
-    gnupg.agent = {
-      enable = true;
-      enableSSHSupport = true;
-    };
-  }
-  // compositorPrograms;
+      gnupg.agent = {
+        enable = true;
+        enableSSHSupport = true;
+      };
+    }
+    // compositorPrograms;
 
   nixpkgs.config = {
     allowUnfree = true;
@@ -166,7 +164,7 @@ in
       # Fun
       cmatrix
     ])
-    ++ [ xwaylandPkg ]
+    ++ [xwaylandPkg]
     ++ lib.optionals isNoctalia noctaliaPkgs
     ++ lib.optionals isHyprland hyprlandPkgs;
 }

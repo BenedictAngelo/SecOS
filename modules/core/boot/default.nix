@@ -12,16 +12,17 @@
   lib,
   config,
   host,
+  variablePath,
   ...
 }: let
-  vars = import ../../hosts/${host}/variables.nix;
+  inherit (import variablePath) kernelType;
 
   validTypes = [
     "normal"
     "hardened"
     "fast"
   ];
-  requested = lib.toLower (vars.kernelType or "normal");
+  requested = lib.toLower (kernelType or "normal");
 
   kernelType =
     if builtins.elem requested validTypes

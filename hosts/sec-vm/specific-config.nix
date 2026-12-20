@@ -1,7 +1,4 @@
-{
-  ...
-}:
-{
+{...}: {
   services.openssh = {
     enable = true;
 
@@ -28,5 +25,4 @@
       turbo = "auto";
     };
   };
-
 }

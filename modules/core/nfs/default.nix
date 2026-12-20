@@ -1,5 +1,5 @@
-{host, ...}: let
-  inherit (import ../../hosts/${host}/variables.nix) enableNFS;
+{variablePath, ...}: let
+  inherit (import variablePath) enableNFS;
 in {
   services = {
     rpcbind.enable = enableNFS;

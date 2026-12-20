@@ -3,10 +3,11 @@
   lib,
   host,
   username,
+  variablePath,
   ...
 }: let
-  vars = import ../../hosts/${host}/variables.nix;
-  securityEnable = vars.securityToolsEnable or false;
+  inherit (import variablePath) securityToolsEnable;
+  securityEnable = securityToolsEnable or false;
 
   # Remove or comment out whole lists you don't want.
   recon = with pkgs; [

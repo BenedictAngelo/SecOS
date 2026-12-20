@@ -11,10 +11,8 @@
   unstable,
   ...
 }: let
-  vars = import ../../hosts/${host}/variables.nix;
-
   inherit
-    (vars)
+    (import variablePath)
     gitUsername
     shellChoice
     ;

@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{pkgs, ...}: {
   environment.systemPackages = with pkgs; [
   ];
   # Add host specific flatpaks here
@@ -8,5 +8,4 @@
       ];
     };
   };
-
 }

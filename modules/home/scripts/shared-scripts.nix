@@ -8,8 +8,7 @@
   pkgs,
   projectName,
   ...
-}:
-let
+}: let
   # ---------------------------------------------------------------------------
   # Aliases shared by fish and zsh (defined once here)
   # ---------------------------------------------------------------------------
@@ -107,8 +106,7 @@ let
       clean && optimise
     '';
   };
-in
-{
+in {
   home.packages = lib.mapAttrsToList (name: body: pkgs.writeShellScriptBin name body) scripts;
 
   programs.fish.shellAliases = aliases;

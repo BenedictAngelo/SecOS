@@ -3,21 +3,19 @@
   username,
   host,
   ...
-}:
-let
+}: let
   vars = import ../../hosts/${host}/variables.nix;
-  inherit (vars)
+  inherit
+    (vars)
     desktopChoice
     ;
   shell =
-    if desktopChoice == "noctalia-hyprland" then
-      [
-        "start-hyprland"
-      ]
-    else
-      "niri-session";
-in
-{
+    if desktopChoice == "noctalia-hyprland"
+    then [
+      "start-hyprland"
+    ]
+    else "niri-session";
+in {
   services.greetd = {
     enable = true;
     settings = {

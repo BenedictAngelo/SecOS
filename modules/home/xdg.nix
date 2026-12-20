@@ -3,37 +3,33 @@
   host,
   lib,
   ...
-}:
-let
+}: let
   vars = import ../../hosts/${host}/variables.nix;
   inherit (vars) desktopChoice;
 
   shellPortals =
-    if desktopChoice == "noctalia-hyprland" then
-      with pkgs;
-      [
+    if desktopChoice == "noctalia-hyprland"
+    then
+      with pkgs; [
         xdg-desktop-portal-hyprland
         xdg-desktop-portal-gtk
       ]
     else
-      with pkgs;
-      [
+      with pkgs; [
         xdg-desktop-portal-gtk
       ];
 
   shellConfigPkgs =
-    if desktopChoice == "noctalia-hyprland" then
-      with pkgs;
-      [
+    if desktopChoice == "noctalia-hyprland"
+    then
+      with pkgs; [
         hyprland
       ]
     else
-      with pkgs;
-      [
+      with pkgs; [
         niri
       ];
-in
-{
+in {
   xdg = {
     enable = true;
 

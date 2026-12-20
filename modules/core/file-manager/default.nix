@@ -1,9 +1,9 @@
 {
-  host,
   pkgs,
+  variablePath,
   ...
 }: let
-  inherit (import ../../hosts/${host}/variables.nix) thunarEnable;
+  inherit (import variablePath) thunarEnable;
 in {
   programs = {
     thunar = {
