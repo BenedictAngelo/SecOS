@@ -1,39 +1,42 @@
 {pkgs, ...}: {
-  programs.nano = {
-    enable = true;
-    package = pkgs.nano;
+  home.packages = [pkgs.nano];
 
-    settings = {
-      linenumbers = true;
-      jumpyscrolling = false;
-      mouse = true;
-      constantshow = true;
+  home.file.".nanorc".text = ''
+    include ${pkgs.nano}/share/nano/*.nanorc
 
-      softwrap = true;
-      tabsize = 4;
-      tabstospaces = true;
-      autoindent = true;
-      backup = true;
-      locking = true;
-      multibuffer = true;
+    # Navigation
+    set linenumbers
+    unset jumpyscrolling
+    set mouse
+    set constantshow
 
-      casesensitive = false;
+    # Editing
+    set softwrap
+    set tabsize 4
+    set tabstospaces
+    set autoindent
+    set backup
+    set whitespace "»·"
+    set matchbrackets "(<[{)>]}"
 
-      whitespace = "\"»·\"";
-      matchbrackets = "\"(<[{)>]}\"";
+    # Search
+    unset casesensitive
 
-      titlecolor = "white,brightblack";
-      statuscolor = "white,brightblack";
-      errorcolor = "white,brightblack";
-      selectedcolor = "white,brightblack";
-      numbercolor = "brightblack";
-      keycolor = "blue";
-      functioncolor = "magenta";
-      promptcolor = "white,brightblack";
-    };
+    # File management
+    set locking
+    set multibuffer
 
-    nanorc = ''
-      include /run/current-system/sw/share/nano/*.nanorc
-    '';
-  };
+    # Colors
+    set titlecolor white,brightblack
+    set statuscolor white,brightblack
+    set errorcolor white,brightblack
+    set selectedcolor white,brightblack
+    set numbercolor brightblack
+    set keycolor blue
+    set functioncolor magenta
+    set promptcolor white,brightblack
+
+    # Keybindings
+    bind ^S savefile main
+  '';
 }
