@@ -4,13 +4,14 @@
 }:
 
 let
-  inherit (import variablePath)
+  var = import variablePath;
+  inherit (var)
     keyboardLayout
     keyboardVariant
     ;
 
-  selectedKeyboardLayout = keyboardLayout or "us";
-  selectedKeyboardVariant = keyboardVariant or "";
+  selectedKeyboardLayout = var.keyboardLayout or "us";
+  selectedKeyboardVariant = var.keyboardVariant or "";
 
   # Treat only known US-based variants as implying layout = "us".
   usVariants = [
