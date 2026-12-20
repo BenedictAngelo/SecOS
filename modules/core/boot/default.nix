@@ -17,7 +17,8 @@
 }:
 
 let
-  inherit (import variablePath) kernelType;
+  var = import variablePath;
+  inherit (var) kernelType;
 
   validTypes = [
     "normal"
@@ -25,7 +26,7 @@ let
     "fast"
   ];
 
-  requestedKernelType = lib.toLower (kernelType or "normal");
+  requestedKernelType = lib.toLower (var.kernelType or "normal");
 
   selectedKernelType =
     if builtins.elem requestedKernelType validTypes then
