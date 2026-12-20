@@ -93,7 +93,7 @@ in {
     ]
     ++ (
       if profile != "vm" && virtualEnable
-      then [./virtmanager.nix]
+      then [./virtmanager]
       else []
     )
     ++ desktopModules
