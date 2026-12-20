@@ -88,12 +88,10 @@ in
     ./zen-browser.nix
     ./zoxide.nix
 
-    ./virtmanager.nix
-
     shellModule
     terminalModule
   ]
-  #++ (if profile == "vm" then [ ./virtmanager.nix ] else [ ])
+  ++ (if profile == "vm" then [ ./virtmanager.nix ] else [ ])
   ++ desktopModules
   ++ optionalModules;
 }
