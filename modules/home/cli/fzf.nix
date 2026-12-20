@@ -4,11 +4,9 @@
   unstable,
   variablePath,
   ...
-}:
-let
+}: let
   whatDesktopChoice = (import variablePath).desktopChoice;
-in
-{
+in {
   programs.fzf = lib.mkMerge [
     {
       enable = true;
