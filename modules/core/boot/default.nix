@@ -7,6 +7,7 @@
 #   "fast"     Zen kernel, tuned for desktop responsiveness and gaming
 #
 # Any other value prints a warning and falls back to "normal".
+
 {
   pkgs,
   lib,
@@ -14,7 +15,9 @@
   host,
   variablePath,
   ...
-}: let
+}:
+
+let
   inherit (import variablePath) kernelType;
 
   validTypes = [
@@ -22,24 +25,31 @@
     "hardened"
     "fast"
   ];
-  requested = lib.toLower (kernelType or "normal");
+
+  requestedKernelType = lib.toLower (kernelType or "normal");
 
   kernelType =
-    if builtins.elem requested validTypes
-    then requested
-    else lib.warn ''kernelType "${requested}" is not one of: ${lib.concatStringsSep ", " validTypes}. Falling back to "normal".'' "normal";
+    if builtins.elem requestedKernelType validTypes then
+      requestedKernelType
+    else
+      lib.warn ''
+        kernelType "${requestedKernelType}" is not one of:
+        ${lib.concatStringsSep ", " validTypes}. Falling back to "normal".
+      '' "normal";
 
-  # Attributes are lazy, so only the selected kernel is ever evaluated.
+  # Attributes are lazy, so only the selected kernel is evaluated.
   kernels = {
     normal = pkgs.linuxPackages;
 
-    # nixpkgs no longer ships linux_hardened, so "hardened" runs the stable
-    # kernel and gets its hardening from the settings further down.
+    # nixpkgs no longer ships linux_hardened.
+    # Hardening is applied through settings below.
     hardened = pkgs.linuxPackages;
 
     fast = pkgs.linuxPackages_zen;
   };
-in {
+
+in
+{
   config = lib.mkMerge [
     # -----------------------------------------------------------------------
     # Always applied
@@ -47,21 +57,27 @@ in {
     {
       boot = {
         kernelPackages = kernels.${kernelType};
-        kernelModules = ["v4l2loopback"];
-        extraModulePackages = [config.boot.kernelPackages.v4l2loopback];
+
+        kernelModules = [ "v4l2loopback" ];
+        extraModulePackages = [
+          config.boot.kernelPackages.v4l2loopback
+        ];
+
         kernel.sysctl = {
           "vm.max_map_count" = 2147483642;
         };
+
         loader = {
           systemd-boot = {
             enable = true;
             configurationLimit = 10;
             graceful = true;
           };
+
           efi.canTouchEfiVariables = true;
         };
 
-        # Appimage Support
+        # AppImage support
         binfmt.registrations.appimage = {
           wrapInterpreterInShell = false;
           interpreter = "${pkgs.appimage-run}/bin/appimage-run";
@@ -70,6 +86,7 @@ in {
           mask = ''\xff\xff\xff\xff\x00\x00\x00\x00\xff\xff\xff'';
           magicOrExtension = ''\x7fELF....AI\x02'';
         };
+
         plymouth.enable = false;
       };
     }
@@ -83,16 +100,16 @@ in {
     # -----------------------------------------------------------------------
     (lib.mkIf (kernelType == "hardened") {
       boot.kernelParams = [
-        "slab_nomerge" # keep slab caches separate (harder heap exploitation)
-        "init_on_alloc=1" # zero memory on allocation
-        "page_alloc.shuffle=1" # randomise the page allocator freelists
-        "randomize_kstack_offset=on" # randomise kernel stack offset per syscall
-        "vsyscall=none" # remove the legacy fixed-address vsyscall page
+        "slab_nomerge"
+        "init_on_alloc=1"
+        "page_alloc.shuffle=1"
+        "randomize_kstack_offset=on"
+        "vsyscall=none"
       ];
 
       boot.kernel.sysctl = {
-        "kernel.kptr_restrict" = 2; # hide kernel pointers
-        "kernel.dmesg_restrict" = 1; # dmesg needs root
+        "kernel.kptr_restrict" = 2;
+        "kernel.dmesg_restrict" = 1;
         "kernel.unprivileged_bpf_disabled" = 1;
         "net.core.bpf_jit_harden" = 2;
         "kernel.kexec_load_disabled" = 1;
