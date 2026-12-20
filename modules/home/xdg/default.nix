@@ -1,10 +1,10 @@
 {
   pkgs,
-  host,
   lib,
+  variablePath,
   ...
 }: let
-  vars = import ../../hosts/${host}/variables.nix;
+  vars = import variablePath;
   inherit (vars) desktopChoice;
 
   shellPortals =
