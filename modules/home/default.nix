@@ -85,7 +85,6 @@ in {
       ./shells
       ./scripts
       ./swappy
-      ./tealdeer
       ./terminals/tmux.nix
       ./xdg
       ./yazi
