@@ -3,38 +3,37 @@
   host,
   lib,
   ...
-}: let
+}:
+let
   vars = import ../../hosts/${host}/variables.nix;
-  inherit (vars) barChoice;
+  inherit (vars) desktopChoice;
 
   shellPortals =
-    if
-      barChoice
-      == "hyprland"
-      || barChoice == "noctalia-hyprland"
-    then
-      with pkgs; [
+    if desktopChoice == "noctalia-hyprland" then
+      with pkgs;
+      [
         xdg-desktop-portal-hyprland
+        xdg-desktop-portal-gtk
       ]
     else
-      with pkgs; [
+      with pkgs;
+      [
         xdg-desktop-portal-gtk
       ];
 
   shellConfigPkgs =
-    if
-      barChoice
-      == "hyprland"
-      || barChoice == "noctalia-hyprland"
-    then
-      with pkgs; [
+    if desktopChoice == "noctalia-hyprland" then
+      with pkgs;
+      [
         hyprland
       ]
     else
-      with pkgs; [
+      with pkgs;
+      [
         niri
       ];
-in {
+in
+{
   xdg = {
     enable = true;
 
@@ -48,9 +47,7 @@ in {
     mimeApps = {
       enable = true;
 
-      defaultApplications =
-        lib.mkIf (vars ? mimeDefaultApps)
-        vars.mimeDefaultApps;
+      defaultApplications = lib.mkIf (vars ? mimeDefaultApps) vars.mimeDefaultApps;
     };
 
     portal = {

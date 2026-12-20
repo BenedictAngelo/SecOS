@@ -1,5 +1,5 @@
 # System-wide programs and packages. Compositor and feature-specific packages
-# are driven by `barChoice` and `geminiEnable` in hosts/<host>/variables.nix.
+# are driven by `desktopChoice` and `geminiEnable` in hosts/<host>/variables.nix.
 {
   pkgs,
   lib,
@@ -9,20 +9,19 @@
 let
   vars = import variablePath;
 
-  inherit (vars) barChoice;
+  inherit (vars) desktopChoice;
 
   # ---------------------------------------------------------------------------
-  # Feature flags derived from barChoice
+  # Feature flags derived from desktopChoice
   # ---------------------------------------------------------------------------
-  isHyprland = lib.elem barChoice [
-    "hyprland"
+  isHyprland = lib.elem desktopChoice [
     "noctalia-hyprland"
   ];
-  isNoctalia = lib.elem barChoice [
+  isNoctalia = lib.elem desktopChoice [
     "noctalia-niri"
     "noctalia-hyprland"
   ];
-  isNiriWithSatellite = lib.elem barChoice [
+  isNiriWithSatellite = lib.elem desktopChoice [
     "niri"
     "noctalia-niri"
   ];

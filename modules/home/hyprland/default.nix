@@ -176,8 +176,11 @@ in
           };
         };
 
-        misc = {
+        layers = {
           layers_hog_keyboard_focus = true;
+        };
+
+        misc = {
           initial_workspace_tracking = 0;
           mouse_move_enables_dpms = true;
           key_press_enables_dpms = true;
@@ -201,7 +204,7 @@ in
           default_split_ratio = 1.0;
           split_bias = 0;
           precise_mouse_move = false;
-          special_scale_factor = 0.8;
+          # special_scale_factor = 0.8;
         };
 
         ecosystem = {

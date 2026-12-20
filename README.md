@@ -118,7 +118,7 @@ The build command does not switch the running system. Review the diff and confir
 Most host-level choices are in `hosts/nixos-btw/variables.nix`. Examples include:
 
 - `shellChoice` and `terminalChoice`;
-- `barChoice` for the desktop/window-manager path;
+- `desktopChoice` for the desktop/window-manager path;
 - `displayManager`;
 - optional Flatpak, printing, Thunar, and application toggles;
 - monitor layout and keyboard settings;

@@ -10,7 +10,7 @@ let
   foreground = "#" + config.lib.stylix.colors.base05;
   muted = "#" + config.lib.stylix.colors.base03;
 
-  barChoice = (import variablePath).barChoice;
+  desktopChoice = (import variablePath).desktopChoice;
 in
 {
   programs.fzf = lib.mkMerge [
@@ -20,7 +20,7 @@ in
       enableZshIntegration = true;
     }
 
-    (lib.mkIf (barChoice == "hyprland") {
+    (lib.mkIf (desktopChoice == "noctalia-hyprland") {
       colors = {
         "fg+" = accent;
         "bg+" = "-1";

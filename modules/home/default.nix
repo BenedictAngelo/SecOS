@@ -4,11 +4,10 @@ let
 
   inherit (vars)
     shellChoice
-    barChoice
+    desktopChoice
     vscodeEnable
     terminalChoice
     helixEnable
-    geminiEnable
     ;
 
   # -----------------------------
@@ -39,12 +38,12 @@ let
   # Desktop / WM stack
   # -----------------------------
   desktopModules =
-    if barChoice == "noctalia-hyprland" then
+    if desktopChoice == "noctalia-hyprland" then
       [
         ./hyprland
         ./noctalia/noctalia-hyprland.nix
       ]
-    else if barChoice == "noctalia-niri" then
+    else if desktopChoice == "noctalia-niri" then
       [
         ./niri
         ./noctalia/noctalia-niri.nix

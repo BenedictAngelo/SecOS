@@ -22,7 +22,7 @@
   shellChoice = "zsh";
 
   # Choose between noctalia-niri, noctalia-hyprland, default noctalia-niri
-  barChoice = "noctalia-niri";
+  desktopChoice = "noctalia-niri";
 
   # Emable/disable bundled applications
   vscodeEnable = false;
