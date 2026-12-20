@@ -17,13 +17,12 @@
       end
 
       function fish_prompt
-        echo ""
+        set -l dir (string replace -r "^$HOME" "~" -- $PWD)
 
-        set dir (string replace -r "^$HOME" "~" $PWD)
-        echo $dir
-
-        echo "> "
+        printf '╭[%s@%s]:%s\n╰> ' \
+          $USER (hostname -s) $dir
       end
+
     '';
 
     # Must stay a shell function: it changes this shell's working directory,

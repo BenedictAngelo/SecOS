@@ -2,25 +2,17 @@
   variablePath,
   profile,
   ...
-}: let
+}:
+let
   vars = import variablePath;
 
-  inherit
-    (vars)
-    shellChoice
+  inherit (vars)
     desktopChoice
     vscodeEnable
     terminalChoice
     helixEnable
+    virtualEnable
     ;
-
-  # -----------------------------
-  # Shell module
-  # -----------------------------
-  shellModule =
-    if shellChoice == "zsh"
-    then ./zsh
-    else ./fish;
 
   # -----------------------------
   # Terminal module
@@ -33,84 +25,65 @@
     foot = ./terminals/foot.nix;
   };
 
-  selectedTerminal =
-    if terminalChoice == null
-    then "ghostty"
-    else terminalChoice;
+  selectedTerminal = if terminalChoice == null then "ghostty" else terminalChoice;
 
   terminalModule =
-    if builtins.hasAttr selectedTerminal terminalChoices
-    then terminalChoices.${selectedTerminal}
-    else throw "Unsupported terminalChoice: ${selectedTerminal}";
+    if builtins.hasAttr selectedTerminal terminalChoices then
+      terminalChoices.${selectedTerminal}
+    else
+      throw "Unsupported terminalChoice: ${selectedTerminal}";
 
   # -----------------------------
   # Desktop / WM stack
   # -----------------------------
   desktopModules =
-    if desktopChoice == "noctalia-hyprland"
-    then [
-      ./hyprland
-      ./noctalia/noctalia-hyprland.nix
-    ]
-    else if desktopChoice == "noctalia-niri"
-    then [
-      ./niri
-      ./noctalia/noctalia-niri.nix
-    ]
-    else [
-      ./niri
-      ./noctalia/noctalia-niri.nix
-    ];
+    if desktopChoice == "noctalia-hyprland" then
+      [
+        ./hyprland
+        ./noctalia/noctalia-hyprland.nix
+      ]
+    else if desktopChoice == "noctalia-niri" then
+      [
+        ./niri
+        ./noctalia/noctalia-niri.nix
+      ]
+    else
+      [
+        ./niri
+        ./noctalia/noctalia-niri.nix
+      ];
 
   # -----------------------------
   # Optional features
   # -----------------------------
   optionalModules =
-    (
-      if helixEnable
-      then [./editors/evil-helix.nix]
-      else []
-    )
-    ++ (
-      if vscodeEnable
-      then [./editors/vscode.nix]
-      else []
-    );
-in {
-  imports =
-    [
-      ./bash.nix
-      ./bashrc-personal.nix
-      ./cli
-      ./overview.nix
-      ./development
-      ./emoji.nix
-      ./eza.nix
-      ./fastfetch
-      ./gtk.nix
-      ./obs-studio.nix
-      ./editors/lazyvim
-      ./editors/nano.nix
-      ./editors/obsidian.nix
-      ./editors/zed.nix
-      ./qt.nix
-      ./scripts
-      ./swappy.nix
-      ./tealdeer.nix
-      ./terminals/tmux.nix
-      ./xdg.nix
-      ./yazi
-      ./zen-browser.nix
-      ./zoxide.nix
-
-      shellModule
-      terminalModule
-    ]
-    ++ (
-      if profile == "vm"
-      then [./virtmanager.nix]
-      else []
-    )
-    ++ desktopModules
-    ++ optionalModules;
+    (if helixEnable then [ ./editors/evil-helix.nix ] else [ ])
+    ++ (if vscodeEnable then [ ./editors/vscode.nix ] else [ ]);
+in
+{
+  imports = [
+    ./cli
+    ./overview
+    ./development
+    ./emoji
+    ./gtk
+    ./obs-studio
+    ./editors/lazyvim
+    ./editors/nano.nix
+    ./editors/obsidian.nix
+    ./editors/zed.nix
+    ./qt
+    ./shells
+    ./scripts
+    ./swappy
+    ./tealdeer
+    ./terminals/tmux.nix
+    ./xdg
+    ./yazi
+    ./zen-beta
+    terminalModule
+  ]
+  ++ (if profile != "vm" && virtualEnable then [ ./virtmanager.nix ] else [ ])
+  ++ desktopModules
+  ++ optionalModules;
 }

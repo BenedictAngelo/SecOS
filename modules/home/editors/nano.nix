@@ -1,45 +1,39 @@
-{pkgs, ...}: {
-  # Ensure nano is installed for the user
-  home.packages = [pkgs.nano];
+{ pkgs, ... }: {
+  programs.nano = {
+    enable = true;
+    package = pkgs.nano;
 
-  # Manage ~/.nanorc with a Catppuccin-like dark UI and sensible defaults
-  home.file.".nanorc".text = ''
-    # Syntax highlighting files from NixOS path
-    include /run/current-system/sw/share/nano/*.nanorc
+    settings = {
+      linenumbers = true;
+      jumpyscrolling = false;
+      mouse = true;
+      constantshow = true;
 
-    # Navigation
-    set linenumbers
-    unset jumpyscrolling
-    set mouse
-    set constantshow
+      softwrap = true;
+      tabsize = 4;
+      tabstospaces = true;
+      autoindent = true;
+      backup = true;
+      locking = true;
+      multibuffer = true;
 
-    # Editing Assistance
-    set softwrap
-    set tabsize 4
-    set tabstospaces
-    set autoindent
-    set backup
-    set whitespace "»·"
-    set matchbrackets "(<[{)>]}"
+      casesensitive = false;
 
-    # Search and Replace
-    unset casesensitive
+      whitespace = "\"»·\"";
+      matchbrackets = "\"(<[{)>]}\"";
 
-    # File Management
-    set locking
-    set multibuffer
+      titlecolor = "white,brightblack";
+      statuscolor = "white,brightblack";
+      errorcolor = "white,brightblack";
+      selectedcolor = "white,brightblack";
+      numbercolor = "brightblack";
+      keycolor = "blue";
+      functioncolor = "magenta";
+      promptcolor = "white,brightblack";
+    };
 
-    # Interface (Catppuccin-like dark)
-    set titlecolor white,brightblack
-    set statuscolor white,brightblack
-    set errorcolor white,brightblack
-    set selectedcolor white,brightblack
-    set numbercolor brightblack
-    set keycolor blue
-    set functioncolor magenta
-    set promptcolor white,brightblack
-
-    # Key bindings
-    bind ^S savefile main
-  '';
+    nanorc = ''
+      include /run/current-system/sw/share/nano/*.nanorc
+    '';
+  };
 }

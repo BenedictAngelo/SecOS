@@ -1,17 +1,24 @@
 {
   pkgs,
-  host,
+  variablePath,
   ...
-}: let
-  vars = import ../../../hosts/${host}/variables.nix;
+}:
+let
+  inherit (import variablePath) shellChoice;
 
-  inherit (vars) shellChoice;
+  validShells = [
+    "bash"
+    "zsh"
+    "fish"
+  ];
 
-  shellModule =
-    if shellChoice == "zsh"
-    then ./zsh
-    else ./fish;
-in {
+  selectedShell =
+    if builtins.elem shellChoice validShells then
+      shellChoice
+    else
+      builtins.warn "Invalid shellChoice '${shellChoice}'. Falling back to bash." "bash";
+in
+{
   programs.zed-editor = {
     enable = true;
 
@@ -107,11 +114,11 @@ in {
 
       # Use system theme.
       /*
-      theme = {
-        mode = "system";
-        dark = "One Dark";
-        light = "One Light";
-      };
+        theme = {
+          mode = "system";
+          dark = "One Dark";
+          light = "One Light";
+        };
       */
 
       # Font

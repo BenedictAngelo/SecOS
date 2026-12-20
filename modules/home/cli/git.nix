@@ -1,6 +1,8 @@
-{host, ...}: let
-  inherit (import ../../../hosts/${host}/variables.nix) gitUsername gitEmail;
-in {
+{ variablePath, ... }:
+let
+  inherit (import variablePath) gitUsername gitEmail;
+in
+{
   programs.git = {
     enable = true;
     signing.format = null;
