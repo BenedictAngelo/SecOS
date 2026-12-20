@@ -2,23 +2,26 @@
   host,
   variablePath,
   ...
-}: let
-  inherit
-    (import variablePath)
+}:
+let
+  inherit (import variablePath)
     consoleKeyMap
     desktopChoice
     timeZone
     ;
-  consoleKeyMap = consoleKeyMap or "us";
+  whatConsoleKeyMap = consoleKeyMap or "us";
   currentDesktop =
     if
       builtins.elem desktopChoice [
         "niri"
         "noctalia-niri"
       ]
-    then "niri"
-    else "hyprland";
-in {
+    then
+      "niri"
+    else
+      "hyprland";
+in
+{
   nix = {
     settings = {
       download-buffer-size = 200000000;
@@ -27,8 +30,8 @@ in {
         "nix-command"
         "flakes"
       ];
-      substituters = ["https://hyprland.cachix.org"];
-      trusted-public-keys = ["hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="];
+      substituters = [ "https://hyprland.cachix.org" ];
+      trusted-public-keys = [ "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=" ];
     };
   };
   time.timeZone = timeZone;
@@ -51,6 +54,6 @@ in {
     XDG_CURRENT_DESKTOP = currentDesktop;
     GTK_USE_PORTAL = "1";
   };
-  console.keyMap = consoleKeyMap;
+  console.keyMap = whatConsoleKeyMap;
   system.stateVersion = "26.05"; # Do not change!
 }

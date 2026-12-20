@@ -1,7 +1,16 @@
-{variablePath, ...}: let
-  inherit (import variablePath) keyboardLayout;
-  keyboardLayout = keyboardLayout or "us";
-  keyboardVariant = keyboardVariant or "";
+{
+  variablePath,
+  ...
+}:
+
+let
+  inherit (import variablePath)
+    keyboardLayout
+    keyboardVariant
+    ;
+
+  selectedKeyboardLayout = keyboardLayout or "us";
+  selectedKeyboardVariant = keyboardVariant or "";
 
   # Treat only known US-based variants as implying layout = "us".
   usVariants = [
@@ -12,38 +21,40 @@
     "us-intl"
     "altgr-intl"
   ];
-  normalizeUSVariant = v:
-    if v == "us-intl"
-    then "intl"
-    else v;
 
-  # If layout itself is a US variant (e.g., "dvorak", "us-intl"), normalize it
+  normalizeUSVariant = v: if v == "us-intl" then "intl" else v;
+
+  # If layout itself is a US variant (e.g., "dvorak", "us-intl"),
+  # normalize layout to "us".
   layoutFromLayout =
-    if builtins.elem keyboardLayout usVariants
-    then "us"
-    else keyboardLayout;
-  variantFromLayout =
-    if builtins.elem keyboardLayout usVariants
-    then normalizeUSVariant keyboardLayout
-    else "";
+    if builtins.elem selectedKeyboardLayout usVariants then "us" else selectedKeyboardLayout;
 
-  # If the provided variant is a US variant, force layout to us; otherwise keep layout
+  variantFromLayout =
+    if builtins.elem selectedKeyboardLayout usVariants then
+      normalizeUSVariant selectedKeyboardLayout
+    else
+      "";
+
+  # If the provided variant is a US variant, force layout to "us".
   layoutFromVariant =
-    if builtins.elem keyboardVariant usVariants
-    then "us"
-    else layoutFromLayout;
+    if builtins.elem selectedKeyboardVariant usVariants then "us" else layoutFromLayout;
+
   variantFinal =
-    if builtins.elem keyboardVariant usVariants
-    then normalizeUSVariant keyboardVariant
-    else if variantFromLayout != ""
-    then variantFromLayout
-    else keyboardVariant;
+    if builtins.elem selectedKeyboardVariant usVariants then
+      normalizeUSVariant selectedKeyboardVariant
+    else if variantFromLayout != "" then
+      variantFromLayout
+    else
+      selectedKeyboardVariant;
 
   xkbLayout = layoutFromVariant;
   xkbVariant = variantFinal;
-in {
+
+in
+{
   services.xserver = {
     enable = false;
+
     xkb = {
       layout = xkbLayout;
       variant = xkbVariant;

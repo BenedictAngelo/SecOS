@@ -3,7 +3,7 @@
 # The kernel is chosen by `kernelType` in hosts/<host>/variables.nix:
 #
 #   "normal"   stable default kernel from nixpkgs (also the fallback)
-#   "hardened" stable kernel + hardening parameters/sysctls (see note below)
+#   "hardened" stable kernel + hardening parameters/sysctls
 #   "fast"     Zen kernel, tuned for desktop responsiveness and gaming
 #
 # Any other value prints a warning and falls back to "normal".
@@ -12,7 +12,6 @@
   pkgs,
   lib,
   config,
-  host,
   variablePath,
   ...
 }:
@@ -28,7 +27,7 @@ let
 
   requestedKernelType = lib.toLower (kernelType or "normal");
 
-  kernelType =
+  selectedKernelType =
     if builtins.elem requestedKernelType validTypes then
       requestedKernelType
     else
@@ -56,7 +55,7 @@ in
     # -----------------------------------------------------------------------
     {
       boot = {
-        kernelPackages = kernels.${kernelType};
+        kernelPackages = kernels.${selectedKernelType};
 
         kernelModules = [ "v4l2loopback" ];
         extraModulePackages = [
@@ -92,13 +91,9 @@ in
     }
 
     # -----------------------------------------------------------------------
-    # Only applied when kernelType = "hardened"
-    #
-    # Deliberately NOT enabled, because they break NVIDIA, Steam, Flatpak,
-    # Docker or debugging tools: kernel lockdown, forced module signing,
-    # locked kernel modules, disabling user namespaces, ptrace_scope >= 2.
+    # Only applied when selectedKernelType = "hardened"
     # -----------------------------------------------------------------------
-    (lib.mkIf (kernelType == "hardened") {
+    (lib.mkIf (selectedKernelType == "hardened") {
       boot.kernelParams = [
         "slab_nomerge"
         "init_on_alloc=1"
