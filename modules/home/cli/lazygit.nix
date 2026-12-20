@@ -3,8 +3,7 @@
   config,
   lib,
   ...
-}:
-{
+}: {
   programs.lazygit = {
     enable = true;
     settings = lib.mkForce {
@@ -16,7 +15,6 @@
         commit.signOff = true;
         parseEmoji = true;
       };
-
     };
   };
 }

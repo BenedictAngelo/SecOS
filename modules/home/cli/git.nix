@@ -1,8 +1,6 @@
-{ variablePath, ... }:
-let
+{variablePath, ...}: let
   inherit (import variablePath) gitUsername gitEmail;
-in
-{
+in {
   programs.git = {
     enable = true;
     signing.format = null;

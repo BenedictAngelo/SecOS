@@ -1,5 +1,5 @@
 # Bash-only settings. Shared commands and aliases live in modules/home/scripts.
-{ ... }: {
+{...}: {
   programs.bash = {
     enable = true;
 

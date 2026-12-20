@@ -2,8 +2,7 @@
   pkgs,
   variablePath,
   ...
-}:
-let
+}: let
   inherit (import variablePath) shellChoice;
 
   validShells = [
@@ -13,12 +12,10 @@ let
   ];
 
   selectedShell =
-    if builtins.elem shellChoice validShells then
-      shellChoice
-    else
-      builtins.warn "Invalid shellChoice '${shellChoice}'. Falling back to bash." "bash";
-in
-{
+    if builtins.elem shellChoice validShells
+    then shellChoice
+    else builtins.warn "Invalid shellChoice '${shellChoice}'. Falling back to bash." "bash";
+in {
   programs.zed-editor = {
     enable = true;
 
@@ -114,11 +111,11 @@ in
 
       # Use system theme.
       /*
-        theme = {
-          mode = "system";
-          dark = "One Dark";
-          light = "One Light";
-        };
+      theme = {
+        mode = "system";
+        dark = "One Dark";
+        light = "One Light";
+      };
       */
 
       # Font

@@ -1,4 +1,4 @@
-{ ... }: {
+{...}: {
   programs.zsh.initContent = ''
     # Fastfetch greeting
     fastfetch
